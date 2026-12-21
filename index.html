@@ -92,3 +92,4 @@ function render(i){const p=posts[i];document.querySelectorAll('.navitem').forEac
 posts.forEach((p,i)=>{const b=document.createElement('button');b.className='navitem';b.innerHTML='<span class="num">EPISODE '+p.id+'</span><span class="navtitle">'+p.title+'</span><div class="navsub">'+p.sub+'</div>';b.onclick=()=>render(i);nav.appendChild(b);const o=document.createElement('option');o.value=String(i);o.textContent='EPISODE '+p.id+' — '+p.title;mobile.appendChild(o);});
 mobile.addEventListener('change',e=>render(Number(e.target.value)));const initial=posts.findIndex(p=>p.id===location.hash.slice(1));render(initial>=0?initial:0);
 </script></body></html>
+<!-- Trigger a fresh GitHub Pages deployment. -->
