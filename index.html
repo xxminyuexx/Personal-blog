@@ -51,6 +51,14 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 
+
+/* Mobile navigation: keep the table of contents out of the reading column */
+@media(max-width:760px){
+  .layout{display:block;grid-template-columns:minmax(0,1fr);gap:0}
+  .sidebar{display:none}
+  main{min-width:0;width:100%}
+}
+
 /* Mobile-first reading layout */
 @media(max-width:760px){
   html{scroll-padding-top:76px}
