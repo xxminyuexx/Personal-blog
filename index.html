@@ -236,66 +236,354 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 }
 @media(max-width:380px){.section-tab{padding:7px 7px;font-size:9px}.brand{font-size:16px}.brand small{font-size:8px}}
 
+
+/* AI Design Skills redesign: tokenised, flat, complete states; content preserved except guide removed */
+:root{
+ --bg:#f3f0ec;--paper:#fffdfa;--ink:#292227;--muted:#6d6469;--line:#ded3d6;
+ --accent:#74384a;--accent-soft:#f2e6ea;--ochre:#8d6845;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:40px;--space-8:48px;--space-9:64px;--space-10:80px;
+ --radius-sm:4px;--radius-md:8px;--radius-lg:16px;--ease:cubic-bezier(.22,1,.36,1)
+}
+html{scroll-padding-top:96px}body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.75}
+::selection{background:#ead7de;color:#43232f}a{color:var(--accent)}
+.shell{max-width:1160px;padding:0 32px}
+.top{position:sticky;top:12px;z-index:40;height:64px;margin-top:12px;padding:0 16px;border:1px solid var(--line);border-radius:var(--radius-lg);background:rgba(255,253,250,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{font-size:20px;line-height:28px}.brand small{font-size:12px;color:var(--muted);letter-spacing:.12em}
+.topnote{font-size:12px;color:var(--muted)}
+.section-switch{display:flex;gap:4px;margin-left:auto;margin-right:24px;padding:4px;border:1px solid var(--line);border-radius:var(--radius-md);background:#f7f2ef}
+.section-tab{border:0;border-radius:var(--radius-sm);padding:8px 12px;font-size:14px;line-height:20px;color:#675e63;background:transparent;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.section-tab:hover{background:#eee5e5;color:var(--ink)}.section-tab:active{transform:scale(.98)}
+.section-tab.active{background:var(--accent-soft);color:#5c2939;font-weight:650;box-shadow:inset 0 0 0 1px #ddc5ce}
+.hero,.anthro-hero{max-width:680px;padding:64px 0 48px;border-bottom:0}
+.eyebrow,.kicker,.anthro-article .section-no,.episode-number{font-size:12px;line-height:16px;letter-spacing:.14em;color:var(--ochre);font-weight:700}
+.hero h1,.anthro-hero h1{font-size:60px;line-height:1.08;letter-spacing:-.04em;margin:16px 0;text-wrap:balance}
+.hero p,.anthro-hero>p{font-size:16px;line-height:28px;color:#655d61;max-width:680px;text-wrap:pretty}
+.hero-meta,.anthro-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;font-size:12px;line-height:16px;letter-spacing:.1em;color:var(--muted)}
+.layout,.anthro-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;border-top:1px solid var(--line);padding:40px 0 80px;align-items:start}
+.sidebar,.anthro-toc{position:sticky;top:96px}
+.side-title{font-size:12px;line-height:16px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:12px}
+.navitem{position:relative;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 12px;color:var(--ink);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.navitem:last-child{border-bottom:1px solid var(--line)}.navitem:hover{background:#eee7e5}.navitem:active{transform:scale(.99)}
+.navitem.active{background:var(--accent-soft);color:#5c2939}.navitem.active:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:var(--accent)}
+.navitem .num{font-size:12px;line-height:16px;color:var(--muted);margin-bottom:4px}
+.navitem .navtitle{font:18px/28px var(--serif)}.navitem.active .navtitle{font-weight:700}
+.navitem .navsub{font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
+.episode-index .episode-link{display:block;text-decoration:none;color:var(--ink);padding:16px 12px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--accent-soft)}
+.episode-index .episode-link b{display:block;font:18px/28px var(--serif)}
+.episode-index .episode-link small{display:block;font-size:12px;line-height:16px;color:var(--muted);margin-top:8px}
+.episode-coming{margin-top:16px;padding:16px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.episode-coming span{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700}.episode-coming p{font-size:12px;line-height:20px;color:var(--muted);margin:8px 0 0}
+.article,.anthro-article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:none;padding:48px;min-height:0}
+.article-head,.anthro-head{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.article h2,.anthro-head h2{font-size:48px;line-height:1.16;letter-spacing:-.035em;margin:12px 0;text-wrap:balance}
+.dek,.anthro-dek{font-size:16px;line-height:28px;color:#655d61;max-width:680px;text-wrap:pretty}
+.anthro-byline{font-size:12px;line-height:16px;color:var(--muted);letter-spacing:.08em;margin-top:16px}
+.article h3,.anthro-article h3{font-size:24px;line-height:32px;letter-spacing:-.02em;margin:40px 0 12px;scroll-margin-top:96px;text-wrap:balance}
+.article h4,.anthro-article h4{font-size:18px;line-height:28px;margin:24px 0 8px}
+.article p,.anthro-article p{font-size:16px;line-height:28px;color:#433d40;margin:12px 0;text-wrap:pretty}
+.article li,.anthro-article li{font-size:16px;line-height:28px;margin:8px 0}
+.insight,.anthro-insight{background:#f5ecef;border:1px solid #e2ccd4;border-radius:var(--radius-md);padding:24px;margin:24px 0}
+.insight strong,.anthro-insight span{display:block;font-size:12px;line-height:16px;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
+.insight p,.anthro-insight p{font:20px/32px var(--serif);color:#3a2b31;margin:0}
+.callout,.anthro-compare,.formula,.anthro-endnote{background:#f1ebe6;border:1px solid #e0d3cb;border-radius:var(--radius-md);padding:24px;margin:24px 0}
+.flow,.anthro-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+.flow span,.anthro-flow span{background:#f4eee9;border:1px solid #e2d5cc;border-radius:var(--radius-md);padding:8px 12px;font-size:14px;line-height:20px}
+.flow b,.anthro-flow i{color:var(--accent);font-style:normal}
+.article table{border-collapse:collapse;width:100%;margin:24px 0;font-size:14px;line-height:20px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.article th{font-size:12px;line-height:16px;color:var(--muted);letter-spacing:.06em}
+.question{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}.question h3{margin-top:0}
+.anthro-figure{margin:24px 0 32px}.anthro-figure img{display:block;width:100%;max-height:540px;object-fit:contain;background:#e9e0dc;border-radius:var(--radius-md)}
+.anthro-figure figcaption{font-size:12px;line-height:20px;color:var(--muted);margin-top:8px}
+.source-list{border-top:1px solid var(--line);margin-top:16px}.source-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.source-item>b{font:18px/28px var(--serif)}.source-item p{font-size:14px;line-height:24px;margin:4px 0}.source-item a{font-size:14px;margin-right:8px}
+.post-navigation,.anthro-navigation{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.post-navigation button{min-width:144px;min-height:56px;background:transparent;border:1px solid var(--line);border-radius:var(--radius-md);padding:8px 16px;color:var(--ink);font-size:14px;cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.post-navigation button:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent);color:#5c2939}
+.post-navigation button:active:not(:disabled){transform:scale(.98)}.post-navigation button:disabled{opacity:.35;cursor:default}
+.post-navigation span{display:block;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:12px;line-height:20px;display:flex;justify-content:space-between;gap:16px}
+@media(max-width:760px){
+ html{scroll-padding-top:88px}.shell{padding:0 16px}
+ .top{top:8px;height:56px;margin:8px 0 0;padding:0 12px;border-radius:12px}
+ .brand{font-size:18px}.brand small{display:none}.topnote{display:none}
+ .section-switch{margin:0 0 0 auto;padding:4px}.section-tab{padding:8px;font-size:12px;line-height:16px;white-space:nowrap}
+ .hero,.anthro-hero{padding:40px 0 32px}.hero h1,.anthro-hero h1{font-size:48px;line-height:1.1}
+ .hero p,.anthro-hero>p{font-size:16px;line-height:28px}.hero-meta,.anthro-meta{gap:12px 16px}
+ .layout,.anthro-layout{display:block;padding:24px 0 64px}.sidebar{display:none}
+ .mobile-select{display:block;width:100%;min-height:48px;margin:0 0 16px;padding:0 40px 0 12px;border:1px solid var(--line);border-radius:var(--radius-md);background-color:var(--paper);color:var(--ink);font-size:14px;font-weight:600;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374384a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+ .episode-index{position:static;display:block;margin-bottom:16px}.episode-coming{display:none}
+ .article,.anthro-article{padding:24px 16px;border-radius:var(--radius-md)}
+ .article h2,.anthro-head h2{font-size:36px;line-height:1.22}
+ .article h3,.anthro-article h3{font-size:24px;line-height:32px;margin-top:32px}
+ .article p,.anthro-article p,.article li,.anthro-article li{font-size:16px;line-height:28px}
+ .insight,.anthro-insight,.callout,.anthro-compare,.formula,.anthro-endnote{padding:16px}
+ .insight p,.anthro-insight p{font-size:20px;line-height:32px}
+ .article table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .post-navigation button{flex:1;min-width:0}.anthro-navigation{flex-direction:column}
+ .footer{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Colour-system pass from figma-designer: one accent, semantic roles, checked contrast */
+:root{
+ --core-primary-50:#fbf4f6;--core-primary-100:#f2e6ea;--core-primary-200:#e2ccd4;--core-primary-500:#74384a;--core-primary-700:#5c2939;--core-primary-900:#3a1b25;
+ --core-neutral-50:#fffdfa;--core-neutral-100:#f3f0ec;--core-neutral-200:#ded3d6;--core-neutral-500:#6d6469;--core-neutral-900:#292227;
+ --surface-page:var(--core-neutral-100);--surface-card:var(--core-neutral-50);--surface-subtle:#f7f2ef;--surface-selected:var(--core-primary-100);
+ --text-primary:var(--core-neutral-900);--text-secondary:#655d61;--text-muted:var(--core-neutral-500);--text-accent:var(--core-primary-500);
+ --border-default:var(--core-neutral-200);--border-accent:var(--core-primary-200);
+ --action-primary:var(--core-primary-500);--action-hover:var(--core-primary-700);
+ --bg:var(--surface-page);--paper:var(--surface-card);--ink:var(--text-primary);--muted:var(--text-muted);--line:var(--border-default);--accent:var(--action-primary);--accent-soft:var(--surface-selected);--ochre:var(--action-primary)
+}
+.eyebrow,.kicker,.anthro-article .section-no,.episode-number{color:var(--text-accent)}
+.section-tab.active,.navitem.active,.episode-index .episode-link{background:var(--surface-selected);color:var(--core-primary-700)}
+.insight,.anthro-insight{background:var(--core-primary-50);border-color:var(--border-accent)}
+.callout,.anthro-compare,.formula,.anthro-endnote,.flow span,.anthro-flow span{background:var(--surface-subtle);border-color:#e3d8d5}
+
+/* Editorial art direction pass: composition and rhythm, no added content */
+:root{--bg:#f6f7f9;--paper:#ffffff;--ink:#151922;--muted:#626b7a;--line:#d9dfe8;--accent:#2456c8;--accent-soft:#e8eefc;--ochre:#2456c8;--surface-subtle:#eef2f7;--core-primary-50:#f3f6fe;--core-primary-100:#e8eefc;--core-primary-200:#c9d7f6;--core-primary-500:#2456c8;--core-primary-700:#1b439e}
+body:has(#anthroSection:not([hidden])){--bg:#f4f7f4;--line:#d8e1da;--accent:#176b52;--accent-soft:#e2f0e9;--ochre:#176b52;--surface-subtle:#eef4f0;--core-primary-50:#f2f8f5;--core-primary-100:#e2f0e9;--core-primary-200:#bfdccc;--core-primary-500:#176b52;--core-primary-700:#11543f}
+body{background:var(--bg);transition:background .5s cubic-bezier(.22,1,.36,1)}
+.shell{max-width:1200px;padding:0 40px}
+.top{top:0;height:72px;margin-top:0;padding:0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.brand{font-size:24px;letter-spacing:-.03em}.brand small{font-size:11px;letter-spacing:.18em}
+.section-switch{border:0;background:transparent;padding:0;gap:24px;margin-right:32px}
+.section-tab{position:relative;padding:8px 0;border-radius:0;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.section-tab:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--accent);transition:right .4s cubic-bezier(.22,1,.36,1)}
+.section-tab:hover{background:transparent;color:var(--ink)}.section-tab.active{background:transparent;color:var(--ink);box-shadow:none}.section-tab.active:after{right:0}
+.hero,.anthro-hero{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:64px;padding:72px 0 56px}
+.hero .eyebrow,.anthro-hero .eyebrow{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+.hero .eyebrow:after,.anthro-hero .eyebrow:after{content:"";height:1px;flex:1;background:var(--line)}
+.hero h1,.anthro-hero h1{grid-column:1;font-size:76px;line-height:1.04;letter-spacing:-.055em;margin:24px 0 0;max-width:760px}
+.hero p,.anthro-hero>p{grid-column:1;font-size:17px;line-height:30px;max-width:620px;margin-top:28px}
+.hero-meta,.anthro-meta{grid-column:2;grid-row:2/5;align-self:end;display:flex;flex-direction:column;gap:0;margin:0;border-top:1px solid var(--ink)}
+.hero-meta span,.anthro-meta span{padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em}
+.layout,.anthro-layout{grid-template-columns:264px minmax(0,1fr);gap:72px;border-top:1px solid var(--ink);padding:48px 0 96px}
+.sidebar,.anthro-toc{top:104px}.side-title{color:var(--ink);letter-spacing:.18em}
+.navitem{padding:20px 0 20px 44px;border-top:1px solid var(--line)}
+.navitem .num{position:absolute;left:0;top:22px;font:italic 20px/1 var(--serif);color:var(--accent);letter-spacing:0}
+.navitem .navtitle{font-size:20px;line-height:28px}.navitem .navsub{margin-top:6px}
+.navitem:hover{background:transparent;padding-left:48px}.navitem.active{background:transparent;color:var(--ink)}
+.navitem.active:before{left:34px;top:20px;bottom:20px;width:2px}
+.episode-index .episode-link{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:20px 0}
+.episode-index .episode-link b{font-size:22px;line-height:30px}
+.article,.anthro-article{background:transparent;border:0;border-radius:0;padding:0 0 0 56px;border-left:1px solid var(--line)}
+.article-head,.anthro-head{border-bottom:0;margin-bottom:40px;padding-bottom:0}
+.kicker{display:flex;align-items:center;gap:16px}.kicker:after{content:"";height:1px;flex:1;background:var(--line)}
+.article h2,.anthro-head h2{font-size:56px;line-height:1.12;letter-spacing:-.045em;margin:20px 0 16px;max-width:720px}
+.dek,.anthro-dek{font-size:18px;line-height:30px;max-width:640px}
+.article>p:first-of-type,.anthro-article section:first-of-type>p:first-of-type{font-size:18px;line-height:32px;color:var(--ink)}
+.article h3,.anthro-article h3{position:relative;font-size:28px;line-height:36px;margin:56px 0 16px;padding-top:20px;border-top:1px solid var(--ink)}
+.article h3:before,.anthro-article h3:before{content:"";position:absolute;top:-1px;left:0;width:56px;height:3px;background:var(--accent)}
+.insight,.anthro-insight{border:0;border-radius:0;background:var(--accent-soft);padding:32px;margin:36px 0}
+.insight p,.anthro-insight p{font-size:24px;line-height:36px;letter-spacing:-.02em}
+.callout,.anthro-compare,.formula,.anthro-endnote{border:1px solid var(--line);border-radius:0;background:var(--paper);padding:24px}
+.flow,.anthro-flow{gap:0;border:1px solid var(--line);background:var(--paper)}
+.flow span,.anthro-flow span{flex:1;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;padding:16px;text-align:center}
+.flow span:last-child,.anthro-flow span:last-child{border-right:0}.flow b,.anthro-flow i{padding:0 4px}
+.article table{border-top:1px solid var(--ink)}.article th{color:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.anthro-figure{margin:40px 0}.anthro-figure img{border-radius:0;max-height:560px;background:var(--surface-subtle)}
+.anthro-figure figcaption{border-top:1px solid var(--line);padding-top:10px}
+.post-navigation button{border-radius:0;background:transparent}.post-navigation button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.footer{border-top:1px solid var(--ink)}
+@media(max-width:760px){
+ .shell{padding:0 20px}.top{height:64px}.brand{font-size:20px}.section-switch{gap:16px;margin-right:0}
+ .hero,.anthro-hero{display:block;padding:48px 0 40px}.hero h1,.anthro-hero h1{font-size:52px;margin-top:20px}
+ .hero p,.anthro-hero>p{font-size:16px;line-height:28px;margin-top:24px}
+ .hero-meta,.anthro-meta{flex-direction:row;gap:16px;margin-top:32px}.hero-meta span,.anthro-meta span{border-bottom:0;padding:12px 0}
+ .layout,.anthro-layout{display:block;padding:32px 0 72px}
+ .article,.anthro-article{border-left:0;padding:0}.article h2,.anthro-head h2{font-size:40px}
+ .mobile-select{border-radius:0;background-color:transparent}
+ .episode-index .episode-link{padding:16px 0}
+ .insight,.anthro-insight{padding:24px}.insight p,.anthro-insight p{font-size:22px;line-height:34px}
+ .flow,.anthro-flow{display:block}.flow span,.anthro-flow span{display:block;border-right:0;border-bottom:1px solid var(--line);text-align:left}
+ .flow b,.anthro-flow i{display:block;text-align:center;padding:4px}
+}
+
+/* Anthropology colour correction: no blue text in this section */
+body:has(#anthroSection:not([hidden])) .reading-progress>span{background:#176b52}
+body:has(#anthroSection:not([hidden])) .section-tab.active:after{background:#176b52}
+body:has(#anthroSection:not([hidden])) ::selection{background:#cfe5da;color:#123d2f}
+#anthroSection a,#anthroSection .eyebrow,#anthroSection .kicker,#anthroSection .section-no,#anthroSection .episode-number,#anthroSection .anthro-hero h1 em,#anthroSection .anthro-flow i{color:#176b52}
+#anthroSection .anthro-insight{border-color:#bfdccc;background:#f2f8f5}
+#anthroSection .anthro-insight span{color:#176b52}
+#anthroSection .anthro-article h3:before{background:#176b52}
+#anthroSection .episode-index .episode-link{border-left:0}
+/* Anthropology article header follows the business article subtitle pattern */
+.anthro-dek{font-size:18px;line-height:30px;color:#5e6b62}
+.anthro-lede{font-size:18px!important;line-height:32px!important;color:#18201b!important;margin:0 0 32px!important;max-width:720px}
+#anthroSection .anthro-article section{margin-top:48px}
+#anthroSection .section-no{margin-bottom:8px}
+#anthroSection .anthro-article h3{margin-top:0}
+#anthroSection .anthro-article h4{margin-top:32px}
+#anthroSection .anthro-article p{max-width:720px}
+
+/* Unified episode index + subtitle system across both sections */
+.episode-index .side-title{font-size:12px;line-height:16px;letter-spacing:.18em;color:var(--ink);font-weight:700;margin-bottom:12px}
+.episode-index .episode-link{position:relative;display:block;padding:20px 0 20px 44px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-decoration:none;color:var(--ink);transition:padding .3s cubic-bezier(.22,1,.36,1),background .3s cubic-bezier(.22,1,.36,1)}
+.episode-index .episode-link:hover{padding-left:48px;background:transparent}
+.episode-index .episode-link.active:before{content:"";position:absolute;left:34px;top:20px;bottom:20px;width:2px;background:#176b52}
+.episode-index .episode-number{position:absolute;left:0;top:22px;font:italic 20px/1 var(--serif);letter-spacing:0;color:#176b52;margin:0}
+.episode-index .episode-link b{display:block;font:20px/28px var(--serif);font-weight:700}
+.episode-index .episode-link small{display:block;font-size:12px;line-height:16px;color:var(--muted);margin-top:6px}
+.episode-coming{margin-top:22px;padding:0;border:0}
+.episode-coming span{display:none}
+.episode-coming p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.anthro-head .kicker{color:#176b52}
+.anthro-dek{font-size:18px;line-height:30px;color:#5e6b62;max-width:640px}
+.anthro-byline{font-size:11px;line-height:16px;letter-spacing:.12em;color:var(--muted);margin-top:16px}
+@media(max-width:760px){
+ .episode-index{display:block;margin-bottom:16px}
+ .episode-index .side-title{display:none}
+ .episode-index .episode-link{min-height:48px;padding:12px 40px 12px 44px;border:1px solid var(--line);background:transparent}
+ .episode-index .episode-link:after{content:"⌄";position:absolute;right:14px;top:50%;transform:translateY(-54%);font-size:18px;color:#176b52}
+ .episode-index .episode-number{top:14px}
+ .episode-index .episode-link b{font-size:14px;line-height:20px;font-family:var(--sans);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .episode-index .episode-link small{display:none}
+ .episode-index .episode-link.active:before{display:none}
+ .episode-coming{display:none}
+}
+
+/* Mobile audit fixes */
+img,table{max-width:100%}
+.article a,.anthro-article a,.source-item a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .shell{padding:0 20px;overflow:hidden}
+ .top{gap:12px}.brand{white-space:nowrap}.section-switch{gap:14px;margin-left:auto}
+ .section-tab{font-size:12px;padding:8px 0;white-space:nowrap}
+ .hero h1,.anthro-hero h1{font-size:48px;line-height:1.12;overflow-wrap:anywhere}
+ .hero-meta,.anthro-meta{flex-wrap:wrap;gap:8px 16px}
+ .mobile-select{font-size:14px}
+ .episode-index .episode-link{box-sizing:border-box}
+ .article h2,.anthro-head h2{font-size:36px;line-height:1.24;overflow-wrap:anywhere}
+ .article h3,.anthro-article h3{font-size:24px;line-height:32px;overflow-wrap:anywhere}
+ .article table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .article th,.article td{min-width:96px}
+ .anthro-compare{grid-template-columns:1fr;gap:8px}
+ .compare-arrow{transform:rotate(90deg)}
+ .anthro-figure img{width:100%;height:auto;max-height:420px}
+ .source-item>b{overflow-wrap:anywhere}
+ .post-navigation{gap:12px}.post-navigation button{min-width:0;flex:1}
+ .anthro-navigation{flex-direction:column;gap:12px}
+ .footer{flex-direction:column;gap:8px}
+}
+@media(max-width:380px){
+ .shell{padding:0 16px}.brand{font-size:18px}.section-switch{gap:10px}.section-tab{font-size:11px}
+ .hero h1,.anthro-hero h1{font-size:44px}.article h2,.anthro-head h2{font-size:34px}
+}
+
+/* Episode selector display fix */
+.navitem,.episode-index .episode-link{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;padding:20px 0}
+.navitem .num,.episode-index .episode-number{position:static;grid-row:1/3;width:36px;font:italic 24px/28px var(--serif);letter-spacing:0;text-align:left}
+.navitem .navtitle,.episode-index .episode-link b{grid-column:2;min-width:0;overflow-wrap:anywhere}
+.navitem .navsub,.episode-index .episode-link small{grid-column:2;min-width:0}
+.navitem:hover,.episode-index .episode-link:hover{padding-left:4px}
+.navitem.active:before,.episode-index .episode-link.active:before{left:-12px;top:20px;bottom:20px}
+@media(max-width:760px){
+ .episode-index .episode-link{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;column-gap:10px;align-items:center;min-height:52px;padding:10px 12px;border:1px solid var(--line)}
+ .episode-index .episode-number{grid-row:auto;width:32px;font-size:20px;line-height:24px}
+ .episode-index .episode-link b{grid-column:2;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .episode-index .episode-link small{display:none}
+ .episode-index .episode-link:after{position:static;grid-column:3;transform:none;text-align:center}
+}
+
+/* Hero meta removed */
+.hero,.anthro-hero{display:block;max-width:820px}
+.hero h1,.anthro-hero h1{max-width:760px}
+
+/* stage progression: numbered timeline instead of boxed cards */
+.flow,.anthro-flow{counter-reset:stage;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;border:0;background:transparent;margin:28px 0;padding:0}
+.flow::before,.anthro-flow::before{content:"";position:absolute;top:15px;left:15px;right:15px;height:1px;background:var(--line)}
+.flow span,.anthro-flow span{position:relative;flex:none;border:0;background:transparent;padding:40px 10px 0 0;text-align:left;font:600 15px/1.55 var(--serif);color:var(--ink)}
+.flow span::before,.anthro-flow span::before{counter-increment:stage;content:"0" counter(stage);position:absolute;top:0;left:0;width:31px;height:31px;border:1px solid var(--line);border-radius:50%;background:var(--paper);display:grid;place-items:center;font:600 11px var(--sans);letter-spacing:.04em;color:var(--accent);z-index:1}
+#anthroSection .anthro-flow span::before{color:#176b52}
+.flow span:last-of-type::before{background:var(--accent);border-color:var(--accent);color:#fff}
+#anthroSection .anthro-flow span:last-of-type::before{background:#176b52;border-color:#176b52;color:#fff}
+.flow b,.anthro-flow i{display:none}
+.compare-arrow{align-self:center;justify-self:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#176b52!important;background:var(--paper)}
+@media(max-width:640px){
+ .flow,.anthro-flow{grid-auto-flow:row;grid-auto-columns:auto;gap:0;margin:22px 0}
+ .flow::before,.anthro-flow::before{top:15px;bottom:15px;left:15px;right:auto;width:1px;height:auto}
+ .flow span,.anthro-flow span{padding:5px 0 22px 50px;min-height:31px;border:0;text-align:left;font-size:15px}
+ .flow span:last-of-type,.anthro-flow span:last-of-type{padding-bottom:2px}
+ .compare-arrow{transform:rotate(90deg)}
+}
+
+/* arrowheads guiding along the timeline */
+.flow span:not(:last-of-type)::after,.anthro-flow span:not(:last-of-type)::after{content:"→";position:absolute;top:4px;right:-19px;width:18px;text-align:center;font:600 13px var(--sans);color:var(--accent);background:var(--paper);z-index:1}
+#anthroSection .anthro-flow span:not(:last-of-type)::after{color:#176b52}
+@media(max-width:640px){
+ .flow span:not(:last-of-type)::after,.anthro-flow span:not(:last-of-type)::after{content:"↓";top:auto;right:auto;left:7px;bottom:-3px;width:18px;padding:1px 0}
+}
+
+/* unified episode selector: anthropology uses the same component as business */
+#anthroSection .navitem .num{color:#176b52}
+#anthroSection .navitem.active{color:var(--ink)}
+#anthroSection .navitem.active:before{background:#176b52}
+@media(max-width:820px){
+ #anthroSection .episode-index{display:none}
+}
 </style></head>
 <body><div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div><div class="shell">
-<header class="top"><div class="brand">Field Notes <small>PERSONAL JOURNAL</small></div><nav class="section-switch" aria-label="博客栏目"><button class="section-tab active" id="businessTab" type="button" aria-pressed="true">Business Insights</button><button class="section-tab" id="anthroTab" type="button" aria-pressed="false">Anthropology</button></nav><div class="topnote">A personal learning journal · Singapore</div></header>
+<header class="top"><div class="brand">Journal</div><nav class="section-switch" aria-label="博客栏目"><button class="section-tab active" id="businessTab" type="button" aria-pressed="true">Business Insights</button><button class="section-tab" id="anthroTab" type="button" aria-pressed="false">Anthropology</button></nav><div class="topnote">A personal learning journal · Singapore</div></header>
 <section id="businessSection">
-<section class="hero"><div class="eyebrow">Understand the economics</div><h1>商业模式，<br>看关键机制。</h1><p>不堆砌公司背景，不罗列行业知识。每一期只拆解一个商业模式：它如何赚钱，真正的经济洞察是什么，以及什么指标决定它能否成立。</p><div class="hero-meta"><span>BUSINESS MODEL SERIES</span><span>01 — 04</span><span>持续更新</span></div></section>
+<section class="hero"><div class="eyebrow">UNDERSTAND THE BUSINESS MODEL</div><h1>商业模式，<br>看关键机制。</h1><p>不堆砌公司背景，不罗列行业知识。每一期只拆解一个商业模式：它如何赚钱，经济洞察是什么，以及什么指标决定它能否成立。</p></section>
 <div class="layout"><aside class="sidebar"><div class="side-title">The collection · 目录</div><nav id="nav"></nav><div style="font-size:12px;color:var(--muted);margin-top:22px;line-height:1.7">每一期围绕一个核心问题展开。选择左侧标题即可阅读。</div></aside><main><select class="mobile-select" id="mobileNav" aria-label="选择文章"></select><article class="article" id="article" aria-live="polite"></article></main></div>
 </section>
 <section id="anthroSection" class="anthro-section" hidden>
   <div class="anthro-hero">
     <div class="eyebrow">ANTHROPOLOGY · ETHNOGRAPHIC SERIES</div>
     <h1>人类学田野笔记，<br><em>从民族志理解社会。</em></h1>
-    <p>每一期从一个真实的民族志案例出发，走进不同社会的日常生活、信仰、制度与权力关系。我们不急着给文化贴标签，而是借由具体的人和故事，理解社会如何运作、延续与改变。</p>
-    <div class="anthro-meta"><span>ETHNOGRAPHY SERIES</span><span>EPISODE 01</span><span>持续更新</span></div>
+    <p>每一期从一个真实的民族志案例出发，走进不同社会的日常生活、信仰、制度与权力关系。我们借具体的人和故事，理解社会如何运作、延续与改变，不急着给文化贴标签。</p>
+    
   </div>
   <div class="anthro-layout">
-    <aside class="anthro-toc episode-index"><div class="side-title">THE SERIES · 分期</div><a class="episode-link active" href="#episode-001"><span class="episode-number">EPISODE 001</span><b>Azande：巫术、占卜与传统的再造</b><small>宗教 · 权力 · 现代性</small></a><div class="episode-coming"><span>COMING NEXT</span><p>下一期民族志案例，持续更新。</p></div></aside>
-    <article class="anthro-article" id="episode-001">
-      <div class="anthro-head"><div class="kicker">FIELD NOTE 001 · RELIGION, POWER & MODERNITY</div><h2>Azande：巫术、占卜与传统的再造</h2><p class="anthro-dek">一个世纪前，E. E. Evans-Pritchard 的经典民族志让 Azande 成为人类学讨论理性与巫术的标志性案例。2024 年，HAU 的专题研究重新回到这个地区：并不是为了证明经典民族志“过时”，而是追问一个社会在经历殖民统治、战争、国家建构与政治变化后，传统如何继续存在、改变并参与当代生活。</p><div class="anthro-byline">CASE STUDY · 约 12–15 分钟阅读 · 根据 2024 年专题论文与相关研究整理</div></div>
-      <nav class="case-contents" aria-label="本期内容"><span>本期导读</span><a href="#a-context">研究背景</a><a href="#a-classic-witchcraft">经典巫术体系</a><a href="#a-oracle">占卜变化</a><a href="#a-magic">Mangu 与 Ngua</a><a href="#a-power">占卜与权力</a><a href="#a-kingdom">王国重生</a><a href="#a-border">跨境身份</a><a href="#a-theory">理论视角</a><a href="#a-sources">延伸阅读</a></nav>
+    <aside class="sidebar episode-index"><div class="side-title">The collection · 目录</div><nav id="anthroNav"></nav><div style="font-size:12px;color:var(--muted);margin-top:22px;line-height:1.7">每一期从一个民族志案例出发。选择左侧标题即可阅读。</div></aside>
+    <main><select class="mobile-select" id="anthroMobileNav" aria-label="选择文章"></select><article class="anthro-article anthro-episode" id="episode-001" data-episode="01">
+      <div class="anthro-head"><div class="kicker">01 / ETHNOGRAPHY</div><h2>Azande：巫术、占卜与传统的再造</h2><p class="anthro-dek">Ethnography · 民族志</p><div class="anthro-byline">CASE STUDY · 约 12–15 分钟阅读 · 根据 2024 年专题论文与相关研究整理</div></div>
+      <p class="anthro-lede">一个世纪前，E. E. Evans-Pritchard 的经典民族志让 Azande 成为人类学讨论理性与巫术的标志性案例。2024 年，HAU 的专题研究重新回到这个地区：它追问一个社会在经历殖民统治、战争、国家建构与政治变化后，传统如何继续存在、改变并参与当代生活。</p>
       <figure class="anthro-figure hero-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Manziga%2C_a_Chief_of_the_Azande%2C_by_Herbert_Lang.jpg" alt="1915 年 Herbert Lang 拍摄的 Azande 领袖 Manziga 肖像" loading="lazy"><figcaption>Manziga，Azande 的一位首领，Herbert Lang 摄于 1915 年。历史影像有助于把经典民族志放回其殖民时期背景中。图片来源：Wikimedia Commons，<a href="https://commons.wikimedia.org/wiki/File:Manziga,_a_Chief_of_the_Azande,_by_Herbert_Lang.jpg" target="_blank" rel="noopener">查看原图与来源信息</a>。</figcaption></figure>
-      <section id="a-context"><div class="section-no">INTRODUCTION · HISTORICAL CONTEXT</div><h3>为什么要把经典民族志与当代研究放在一起读？</h3>
-      <p>英国人类学家 <b>E. E. Evans-Pritchard</b> 在 1926—1930 年间于当时的英埃苏丹地区开展田野研究，并于 1937 年出版 <i>Witchcraft, Oracles and Magic among the Azande</i>。这本书后来成为人类学讨论巫术、理性与知识体系时最常被引用的民族志之一。</p>
-      <p>但经典民族志记录的是特定时间和地点的社会生活，并不是对 Azande 人永恒不变的定义。近一个世纪以来，殖民统治、独立建国、战争、跨境流动和地方政治都改变了人们生活的环境。2024 年 HAU 的专题研究重新访问 Azande 社会，关心的正是：经典民族志中的实践后来发生了什么变化？哪些延续下来，哪些消失、替换或被赋予了新的意义？</p>
-      <p>因此，本文分成两个历史层次来读：先回到 Evans-Pritchard 的经典民族志，理解 mangu、神谕和巫术指控在当时如何构成一套完整的生活实践；再看 2024 年专题及相关田野研究，观察当代不同地区的 Azande 社会如何面对这些实践的变化。两者不是一组可以直接对照的“前后测数据”，而是来自不同历史条件、不同研究地点的民族志记录。</p>
+      <section id="a-context"><h3>01 / 为什么要把经典民族志与当代研究放在一起读？</h3>
+      <p>英国人类学家 <b>E. E. Evans-Pritchard</b> 在 1926—1930 年间于当时的英埃苏丹地区做田野研究，并于 1937 年出版 <i>Witchcraft, Oracles and Magic among the Azande</i>。这本书后来成为人类学讨论巫术、理性与知识体系时最常被引用的民族志之一。</p>
+      <p>经典民族志记录的是特定时间和地点的社会生活，不能把这当作 Azande 人永恒不变的定义。近一个世纪以来，殖民统治、独立建国、战争、跨境流动和地方政治都改变了人们生活的环境。2024 年 HAU 的专题研究重新访问 Azande 社会，关心的是：经典民族志中的实践后来发生了什么变化？哪些延续下来，哪些消失、替换或得到新的意义？</p>
+      <p>因此，本文分成两个历史层次来读：先回到 Evans-Pritchard 的经典民族志，理解 mangu、神谕和巫术指控在当时如何构成一套完整的生活实践；再看 2024 年专题及相关田野研究，观察当代不同地区的 Azande 社会如何面对这些实践的变化。两者来自不同历史条件和研究地点，不能直接当作一组“前后测数据”对照。</p>
       <div class="anthro-insight"><span>READING GUIDE</span><p>先问“经典民族志描述了什么”，再问“后来的研究观察到了什么变化”，最后才问“这些变化让我们重新思考哪些人类学问题”。</p></div>
       <p>还要留意研究本身的历史条件：经典民族志产生于殖民统治时期，而当代研究者进入的则是经历国家建构、战争与边境政治的社会。研究者的位置、研究对象的处境，以及哪些声音最终进入出版文本，都会影响我们所能读到的 Azande 社会。</p></section>
-      <section id="a-classic-witchcraft"><div class="section-no">PART I · THE CLASSIC ETHNOGRAPHY · 1937</div><h3>经典 Azande 巫术体系：Mangu、神谕与日常生活</h3>
-      <p>如果只记住“Azande 人相信巫术”，就会错过 Evans-Pritchard 这本书最重要的部分。他记录的不是一套孤立的怪异信仰，而是一整套彼此关联的解释与判断实践：人们如何理解不幸、如何判断某人是否可能对自己怀有敌意、如何向神谕提问，以及如何在不确定的情况下继续生活。</p>
+      <section id="a-classic-witchcraft"><h3>02 / 经典 Azande 巫术体系：Mangu、神谕与日常生活</h3>
+      <p>如果只记住“Azande 人相信巫术”，就会错过 Evans-Pritchard 这本书最重要的部分。他记录的是一整套彼此关联的解释与判断实践：人们如何理解不幸、如何判断某人是否可能对自己怀有敌意、如何向神谕提问，以及如何在不确定的情况下继续生活。</p>
       <h4>1. Mangu：一种存在于身体中的巫术力量</h4>
       <p>在 Evans-Pritchard 描述的经典观念里，<i>mangu</i> 是一种与身体相连的巫术物质，通常被认为位于腹部或身体内部。它可以从拥有者身上以一种看不见的力量向外作用，伤害另一个人。经典叙述认为这种能力具有遗传性，通常沿同性别亲属关系传递；一个人可能拥有 mangu，却未必意识到自己正在伤害别人。</p>
-      <p>这点很重要：经典意义上的巫师不完全等同于一个有意识地策划恶行的人。伤害可能与嫉妒、愤怒或敌意有关，也可能在没有明确意图的情况下发生。因此，巫术指控既涉及事件的原因，也涉及人与人之间潜在的情绪、关系和道德责任。</p>
+      <p>经典意义上的巫师不完全等同于一个有意识地策划恶行的人。伤害可能与嫉妒、愤怒或敌意有关，也可能在没有明确意图的情况下发生。因此，巫术指控既涉及事件的原因，也涉及人与人之间潜在的情绪、关系和道德责任。</p>
       <div class="anthro-insight"><span>CONCEPTUAL DISTINCTION</span><p><b>Mangu 不等于所有魔法。</b>在经典民族志的分析中，巫术力量可以是非自觉地发挥作用的；而通过药物、咒语、仪式或技术主动施行的魔法实践，则涉及有意识的操作。英语 witchcraft、sorcery、magic 的翻译边界并不总能一一对应当地概念，不能把它们当作全球通用的固定分类。</p></div>
       <h4>2. 粮仓为什么倒塌：物理原因与社会原因并不互相排斥</h4>
       <p>全书最著名的例子，是一个被白蚁蛀蚀支柱的粮仓。Azande 人并非不知道白蚁会破坏木头，也并非不知道粮仓会因此倒塌。问题是：为什么偏偏在某个人坐在粮仓下休息的那个时刻，粮仓倒了下来？</p>
       <p>白蚁解释了粮仓<b>如何</b>倒塌；巫术则解释为什么这场事故<b>恰好发生在这个人、这个时刻</b>。它把偶然事件与人际关系联系起来，让当事人可以继续追问：谁可能对我怀有敌意？我与谁发生过摩擦？接下来应该采取什么行动？</p>
-      <p>这不是用超自然因果取代自然因果，而是两种解释回答不同层次的问题。人们可以知道事故的物理机制，同时仍然想理解事故为何在特定时刻降临到自己身上。Evans-Pritchard 借此提醒读者，不要轻易把不同文化的因果问题压扁成“科学与迷信”的二选一。</p>
+      <p>两种解释回答的是不同层次的问题，超自然因果并没有取代自然因果。人们可以知道事故的物理机制，同时仍然想理解事故为何在特定时刻降临到自己身上。Evans-Pritchard 借此提醒读者，不要轻易把不同文化的因果问题压扁成“科学与迷信”的二选一。</p>
       <h4>3. 神谕：如何把看不见的原因变成可讨论的判断？</h4>
       <p>巫术力量不可直接观察，所以人们需要神谕（oracles）来判断某件不幸是否与巫术有关、某个怀疑是否成立，以及接下来该怎么做。Evans-Pritchard 详细记录了几种神谕，其中最有名的是 <i>benge</i> 毒药神谕。</p>
-      <ul><li><b>毒药神谕（benge）：</b>把毒性物质给予鸡，再围绕具体问题提出问题，并观察鸡的反应。常见做法会以一连串问题和相互检验来确认答案，而不是简单地把一次鸡的死亡当成万能结论。它在经典民族志中具有很高权威。</li>
-      <li><b>摩擦板神谕（mapingo）：</b>通过两个表面之间的摩擦与移动是否顺畅来获得判断，操作者会围绕问题进行提问。</li>
+      <ul><li><b>毒药神谕（benge）：</b>把毒性物质给予鸡，再围绕具体问题提出问题，并观察鸡的反应。常见做法会用一连串问题和相互检验来确认答案，不会只凭一次鸡的死亡下结论。它在经典民族志中具有很高权威。</li>
+      <li><b>摩擦板神谕（mapingo）：</b>通过两个表面之间的摩擦与移动是否顺畅来获得判断，操作者会围绕问题提问。</li>
       <li><b>白蚁神谕（iwa）：</b>把树枝放入白蚁活动处，之后根据白蚁对枝条的取食情况解释答案。</li></ul>
       <p>这些神谕并非完全平等：它们在成本、可用场合和社会权威上存在差异。较低权威的神谕所得结果，有时还会交由更受认可的神谕进一步确认。人们也会考虑仪式禁忌是否被遵守、提问方式是否恰当，以及当次结果为何可能失准。</p>
       <h4>4. 神谕与巫术指控：从判断走向行动</h4>
-      <p>神谕的问题通常非常具体：某次疾病是否与巫术有关？某个人是否可能是伤害自己的来源？采取某项行动会不会带来危险？因此，神谕不仅提供关于不可见世界的知识，也帮助人们在不确定的处境中作出决定。</p>
+      <p>神谕的问题通常非常具体：某次疾病是否与巫术有关？某个人是否可能是伤害自己的来源？采取某项行动会不会带来危险？因此，神谕不仅提供关于不可见世界的知识，也帮助人们在不确定的处境中做决定。</p>
       <p>巫术指控也不意味着任何人都可以随意指认邻居。指控可能通过神谕、亲属关系、社会地位和地方权威的程序被讨论、质疑或处理。它既可能把隐藏的怨恨带到公共领域，帮助人们处理纠纷；也可能加深猜疑，让被指控者承受压力甚至受到伤害。不能只把它浪漫化为社会和谐机制。</p>
       <h4>5. 神谕会出错吗？次级解释与理性争论</h4>
       <p>神谕有时会给出矛盾或令人困惑的结果。Evans-Pritchard 注意到，人们可能通过补充解释来处理这些情况：某项禁忌是否被违反？仪式是否正确执行？提问是否存在问题？这类对失败结果的解释，后来常被讨论为“次级解释”（secondary elaborations）。</p>
-      <p>这引出一个哲学问题：如果一个信念体系能够解释成功，也能够解释失败，它如何接受反驳？Azande 案例因此进入了关于理性、证据、可证伪性和知识体系的长期争论。Evans-Pritchard 的贡献不是证明“所有信念都一样正确”，而是展示一个看似陌生的体系内部也有推理、验证、权威等级和对例外的处理方式。</p>
-      <div class="anthro-insight"><span>WHY THIS MATTERS</span><p>真正值得研究的不是“他们为什么不相信科学”，而是：任何人群如何决定什么算证据、谁有资格解释证据，以及一个解释体系如何处理反例。</p></div>
+      <p>这引出一个哲学问题：如果一个信念体系能够解释成功，也能够解释失败，它如何接受反驳？Azande 案例因此进入了关于理性、证据、可证伪性和知识体系的长期争论。Evans-Pritchard 的贡献在于展示：一个看似陌生的体系内部也有推理、验证、权威等级和对例外的处理方式。这并不等于说所有信念都一样正确。</p>
+      <div class="anthro-insight"><span>WHY THIS MATTERS</span><p>值得研究的是：任何人群如何决定什么算证据、谁有资格解释证据，以及一个解释体系如何处理反例。</p></div>
       <h4>6. 经典民族志本身也有历史条件</h4>
       <p>Evans-Pritchard 在 1926—1930 年间开展研究，1937 年出版原著。2024 年 HAU 专题特别提醒读者：今天很多学生读到的其实是 1976 年出版的删节版。原著约 558 页，删节版约 265 页；大量访谈、当地人的长篇叙述和论证细节在删节过程中消失。专题作者认为，这种删节改变了读者对整本书的理解。</p>
       <p>研究本身也发生在英埃苏丹殖民统治背景下。Evans-Pritchard 在原书中说明了殖民政府对其田野工作的支持关系。承认这一点，不会抹去民族志的理论贡献，而是提醒我们：人类学知识是在具体的政治关系、研究者位置和文本编辑过程中产生的。我们既要认真读他的论证，也要追问谁在讲述、谁的声音被保留下来。</p>
       <p>至此，经典民族志呈现的是一套相互连接的实践：mangu 提供了关于伤害的解释，神谕帮助人们判断不可见的原因，而巫术指控则把这些判断带入日常关系与行动。理解这套体系，才能看清后来的变化究竟改变了什么。</p></section>
-      <section id="a-oracle"><div class="section-no">PART II · CONTEMPORARY REVISITS · 01</div><h3>占卜形式的变化：Benge 消失了，Dabaya 接替了它</h3>
+      <section id="a-oracle"><h3>03 / 占卜形式的变化：Benge 消失了，Dabaya 接替了它</h3>
       <p>经典民族志中最有代表性的占卜方式是 <i>benge</i> 毒药神谕。它使用有毒物质作用于鸡，再根据鸡的反应判断问题。对读者而言，重要的不只是仪式步骤，而是 benge 曾经在经典民族志所记录的社会中具有很高的判断权威。</p>
       <p>Ferenc Dávid Markó 在 2024 年的研究指出，在他所研究的当代 Azande 社会语境中，<b>benge 已经不再是当地实际使用的占卜方式</b>。人们仍会带着惋惜谈起它，但现在使用的是从邻近族群传来的 <i>dabaya</i>（屠宰式占卜）。这是一项特定田野研究中的观察，不应扩大成所有 Azande 地区都发生了同样变化。</p>
-      <p>Dabaya 同样以鸡作为媒介，但判读方式不同：操作者割开鸡的喉部，之后根据鸡死亡的位置以及尸体呈现的姿势来判断答案。由此可见，占卜并没有因为旧仪式不再使用而简单消失；一种实践可以被另一种跨群体传入的形式替代，并在新的环境中获得权威。</p>
-      <p>Markó 的核心论点不只是“换了一种占卜方法”。他认为，在社会动荡与冲突加剧时，人们更需要具有公共权威的占卜程序，来判断公开的巫术指控是否成立；在相对平静的时期，巫术和魔法则可能更多退回私人生活领域。</p>
+      <p>Dabaya 同样以鸡作为媒介，但判读方式不同：操作者割开鸡的喉部，之后根据鸡死亡的位置以及尸体呈现的姿势来判断答案。占卜并没有因为旧仪式不再使用而简单消失；一种实践可以被另一种跨群体传入的形式替代，并在新的环境中获得权威。</p>
+      <p>Markó 的论点不只是“换了一种占卜方法”。他认为，在社会动荡与冲突加剧时，人们更需要具有公共权威的占卜程序，来判断公开的巫术指控是否成立；在相对平静的时期，巫术和魔法则可能更多退回私人生活领域。</p>
       <div class="anthro-insight"><span>WHAT CHANGED?</span><p>延续下来的未必是某个固定仪式，而可能是人们借助占卜处理不确定性、判断指控的社会需求。仪式形式会变，权威也会随着环境重新分配。</p></div></section>
-      <section id="a-magic"><div class="section-no">PART II · CONTEMPORARY REVISITS · 02</div><h3>Mangu 与 Ngua：巫术观念和道德判断的变化</h3>
+      <section id="a-magic"><h3>04 / Mangu 与 Ngua：巫术观念和道德判断的变化</h3>
       <p>占卜形式的变化之外，巫术本身的理解也并非一成不变。Bruno Braak 对 2014—2016 年南苏丹当地法庭和纠纷的研究，呈现了与经典民族志不同的当代语境。</p>
       <p>在 Braak 所研究的南苏丹 Azande 社区中，Evans-Pritchard 描述的 <i>mangu</i> 已不再以经典民族志中的方式出现。与此同时，其他巫术与魔法实践——<i>ngua</i>——仍然存在。这里说的是 Braak 田野研究所覆盖的地点和时期，不代表所有 Azande 社区都经历了同样变化。</p>
       <p>两者在该研究中的关键差异，是实践的道德范围：经典民族志中的 mangu 主要被描述为会伤害他人的巫术力量；当代语境中的 ngua 则可能横跨一个光谱，从自我保护、防御，到恶意掠夺与攻击。它提醒我们，不应把不同历史时期、不同地方的术语直接视为同一套固定分类。</p>
@@ -303,34 +591,34 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
       <p>当相关纠纷进入 customary courts（习惯法庭），酋长、法官和当事人会尝试区分不同类型的行为，也会考虑指控背后是否存在普通的人际摩擦。但这套地方司法逻辑可能与国家法定司法体系和国际人权框架发生冲突：被地方程序视为巫术施害者的人，也可能被国家或国际人权行动者视为缺乏可靠证据而遭到惩罚的受害者。</p>
       <div class="anthro-insight"><span>WHAT IS AT STAKE?</span><p>争论不只是“巫术到底存不存在”，还涉及谁有权定义证据、伤害、责任与正当惩罚。理解地方制度，不等于认同其中所有裁决。</p></div>
       <p>这不是把传统司法浪漫化。习惯法庭可能提供贴近当地语境的解释，也可能作出伤害被指控者的决定。人类学的工作是理解不同制度如何运作，同时认真看待其中的权力不平等与人权后果。</p></section>
-      <section id="a-power"><div class="section-no">PART II · CONTEMPORARY REVISITS · 03</div><h3>当仪式进入公共生活：占卜、司法与地方权力</h3>
+      <section id="a-power"><h3>05 / 当仪式进入公共生活：占卜、司法与地方权力</h3>
       <p>把 Markó 与 Braak 的研究放在一起，可以看到占卜和巫术并不只是私人信念。它们可能影响谁被怀疑、谁能解释事件、谁有权判断指控，以及谁可以实施惩罚。</p>
       <p>当公开巫术指控增多时，社会需要一种被广泛认可的判断程序。占卜者与酋长可能因此获得更大的解释权；而对占卜的管理，也可能变成对地方司法和社会成员的管理。Markó 讨论了酋长尝试通过行政措施控制 dabaya 的情况：一个原本用于回答超自然问题的仪式，也因此成为地方治理和权力竞争的一部分。</p>
       <div class="anthro-flow"><span>社会动荡与不确定性</span><i>→</i><span>公开指控增加</span><i>→</i><span>需要权威判断</span><i>→</i><span>占卜进入治理</span></div>
-      <p>这里最重要的不是“宗教被政治利用”这样单向的说法，而是仪式权威与政治权威可能彼此塑造：地方统治者需要被认可的知识程序，而仪式实践也可能依靠权威机构获得公共效力。与此同时，习惯法庭、国家司法与人权框架之间的分歧，说明这种权威并非没有争议。</p>
+      <p>这里要看的是仪式权威与政治权威如何彼此塑造，避免“宗教被政治利用”这种单向说法：地方统治者需要被认可的知识程序，而仪式实践也可能依靠权威机构获得公共效力。与此同时，习惯法庭、国家司法与人权框架之间的分歧，说明这种权威并非没有争议。</p>
       <div class="anthro-insight"><span>KEY CONNECTION</span><p>当一种仪式开始影响公共指控与惩罚，它就不再只是宗教问题，也成为治理问题：谁能解释、谁能裁决，以及裁决会给谁带来后果。</p></div></section>
-      <section id="a-kingdom"><div class="section-no">PART III · POLITICAL TRADITION · 01</div><h3>一个王国在 2022 年重新建立：传统如何成为现代政治资源？</h3>
+      <section id="a-kingdom"><h3>06 / 一个王国在 2022 年重新建立：传统如何成为现代政治资源？</h3>
       <p>巫术与占卜的变化，呈现的是日常实践和地方权威的调整；Azande 王国的复兴，则把视角带到更宏观的政治身份与制度重组。</p>
       <p>Isaac Waanzi Hillary 的文章记录了 Azande 王国的复兴。殖民统治改变了苏丹地区的王权结构，并终结了 Azande 原有的王国制度；但 Avongara 统治家族以及前殖民时期君主与首领的血统延续了下来。</p>
-      <p>2022 年 2 月 9 日，南苏丹 Yambio 举行了新国王加冕仪式。新王国并不是 19 世纪政治实体的原样复刻。Hillary 指出，它将四个前殖民时期的王国整合为一个新机构，试图在现代南苏丹民族国家框架内表达 Azande 的统一与传统；其组织形式还采用部长、部门等现代政府式结构。</p>
+      <p>2022 年 2 月 9 日，南苏丹 Yambio 举行了新国王加冕仪式。新王国并非 19 世纪政治实体的原样复刻。Hillary 指出，它将四个前殖民时期的王国整合为一个新机构，试图在现代南苏丹民族国家框架内表达 Azande 的统一与传统；其组织形式还采用部长、部门等现代政府式结构。</p>
       <figure class="anthro-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/The_Azande_king_and_the_Queen.jpg" alt="Azande 国王与王后在 Yambio 的加冕典礼上" loading="lazy"><figcaption>Azande 国王与王后在 Yambio 的加冕典礼。2022 年 2 月 9 日，图片来源：David Atoroyo Sika / Wikimedia Commons，CC BY-SA 4.0。</figcaption></figure>
-      <p>所以，这既不是“古老传统原封不动地回来了”，也不是“现代人凭空创造了一个假传统”。它把真实的王室血统、历史记忆与新的制度设计结合起来，回应当代社会对共同身份、地方权威和政治代表性的期待。</p>
-      <div class="anthro-insight"><span>THEORETICAL CONNECTION · INVENTED TRADITION</span><p>“被发明的传统”不是说传统是假的，而是指传统可能在特定历史时刻被重新组织、制度化，并被赋予新的政治与身份意义。</p></div>
-      <p>这个案例可以联系历史学家 Eric Hobsbawm 与 Terence Ranger 的 <i>The Invention of Tradition</i>。传统的连续性有时不是靠原样保存，而是靠选择、重组与重新赋义来建立。</p></section>
-      <section id="a-border"><div class="section-no">PART III · POLITICAL TRADITION · 02</div><h3>共同的民族文化，不必然产生共同的政治认同</h3>
+      <p>它把真实的王室血统、历史记忆与新的制度设计结合起来，回应当代社会对共同身份、地方权威和政治代表性的期待。</p>
+      <div class="anthro-insight"><span>THEORETICAL CONNECTION · INVENTED TRADITION</span><p>“被发明的传统”指的是：传统可能在特定历史时刻被重新组织、制度化，并被赋予新的政治与身份意义。</p></div>
+      <p>这个案例可以联系历史学家 Eric Hobsbawm 与 Terence Ranger 的 <i>The Invention of Tradition</i>。传统的连续性有时靠选择、重组与重新赋义来建立，未必靠原样保存。</p></section>
+      <section id="a-border"><h3>07 / 共同的民族文化，不必然产生共同的政治认同</h3>
       <p>Lotje de Vries 与 Mareike Schomerus 比较了南苏丹和中非共和国边境两侧的 Zande 人。曾经拥有共同历史与文化联系的人群，在不同国家制度、政治机会和暴力经历下，逐渐形成不同的治理期待。</p>
       <p>南苏丹的 Azande 人口规模较大，具有一定政治影响力；南苏丹独立后，新的国家建构也打开了讨论替代性治理和权威形式的空间。中非共和国一侧的 Zande 人则处于不同的国家政治环境中，国家治理本身往往难以成为构想新制度的稳定参照。</p>
       <p>文章还讨论了圣主抵抗军（LRA）相关暴力与后续军事干预如何一度让边境两侧的人们重新经历共同的安全危机，但这些经历最终也使双方处境差异更加清晰。</p>
-      <div class="anthro-insight"><span>WHAT THIS COMPARISON SHOWS</span><p>民族身份不是自动生成统一政治诉求的机器。相同的文化记忆，在不同国家制度与历史经历中，会发展出不同的未来想象。</p></div>
-      <p>把王国复兴与边境比较放在一起看，可以发现“传统”与“政治共同体”并不是固定不变的。人们会借助历史记忆组织新的制度，也会在不同国家环境中形成不同的政治期待。</p></section>
-            <section id="a-theory"><div class="section-no">THEORETICAL LENSES</div><h3>从 Azande 案例理解六个重要的人类学问题</h3>
+      <div class="anthro-insight"><span>WHAT THIS COMPARISON SHOWS</span><p>民族身份不会自动生成统一的政治诉求。相同的文化记忆，在不同国家制度与历史经历中，会发展出不同的未来想象。</p></div>
+      <p>把王国复兴与边境比较放在一起看，可以发现“传统”与“政治共同体”都会变化。人们会借助历史记忆组织新的制度，也会在不同国家环境中形成不同的政治期待。</p></section>
+            <section id="a-theory"><h3>08 / 从 Azande 案例理解六个重要的人类学问题</h3>
       <p>前面的民族志讲的是 Azande 人如何理解巫术、使用神谕，以及这些实践如何在当代社会发生变化。理论视角则进一步追问：这些材料为什么值得人类学研究？它们帮助我们重新思考知识、因果、社会秩序、权力与传统。</p>
-      <p>下面六个视角并不是六种互相排斥的答案，而是六个不同层次的问题。它们可以放在一起使用：先理解一种观念如何成立，再观察它如何进入社会关系与制度，最后分析它如何随着历史变化而改变。</p>
+      <p>下面六个视角是六个不同层次的问题，彼此并不排斥。它们可以放在一起使用：先理解一种观念如何成立，再观察它如何进入社会关系与制度，最后分析它如何随着历史变化而改变。</p>
       <h4>一、理性与知识社会学｜Rationality & Sociology of Knowledge</h4>
       <p><b>核心问题：我们凭什么判断一种思想是理性的？</b></p>
       <p>早期欧洲思想常把非西方社会描述为“前逻辑”或不理性，仿佛人们只要相信巫术，就无法进行逻辑推理。Evans-Pritchard 对 Azande 的研究挑战了这种简单划分：他展示了 Azande 人能够在自己认可的前提、证据规则与社会知识体系之内进行连贯推理。人类学因此不只问某个信念是否符合自然科学，也会问：一个群体如何学习、验证并认可知识？</p>
-      <p>这并不意味着所有解释都同样符合事实，也不是说自然因果与巫术解释没有差别。重点在于，不应仅凭一个信念在外部观察者看来陌生，就把持有者归类为缺乏理性。知识社会学关注的是：知识标准如何在具体社会与历史环境中形成，又如何获得权威。</p>
-      <div class="anthro-insight"><span>对应本文</span><p>神谕有自己的权威等级、提问程序与确认方式。研究者需要先弄清楚这些判断规则如何运作，而不是一开始就把它们简化成“迷信”。</p></div>
+      <p>这并不意味着所有解释都同样符合事实；自然因果与巫术解释仍有差别。重点在于，不应仅凭一个信念在外部观察者看来陌生，就把持有者归类为缺乏理性。知识社会学关注的是：知识标准如何在具体社会与历史环境中形成，又如何获得权威。</p>
+      <div class="anthro-insight"><span>对应本文</span><p>神谕有自己的权威等级、提问程序与确认方式。研究者需要先弄清楚这些判断规则如何运作，不要一开始就把它们简化成“迷信”。</p></div>
       <h4>二、因果与不幸｜Causality & the Anthropology of Misfortune</h4>
       <p><b>核心问题：人们不只想知道事情如何发生，也想知道为什么偏偏发生在自己身上。</b></p>
       <p>粮仓倒塌的例子说明，物理原因与社会意义可以回答不同层次的问题。白蚁解释支柱为什么失去支撑；巫术解释为什么事故恰好发生在某个人坐在粮仓下的时候。后者把偶然与人际关系、嫉妒、责任和潜在冲突联系起来。</p>
@@ -351,15 +639,15 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
       <p>Azande 巫术案件因此不只是“相信巫术的人”与“不相信巫术的人”之间的争论，也涉及谁有权定义伤害、谁能裁决争端，以及地方司法与国家法、人权标准之间如何协调。分析这些制度时，既要理解它们的社会语境，也要正视权力不平等和现实伤害。</p>
       <h4>六、传统的再造｜Invented Tradition</h4>
       <p><b>核心问题：传统如何在社会变化中继续存在？</b></p>
-      <p>传统常被想象成从过去完整传下来的固定遗产。但历史研究与人类学指出，传统也会被选择、重组、制度化，并在新的环境中获得新的意义。Hobsbawm 与 Ranger 提出的“被发明的传统”，并不是说传统必然是假的，而是提醒我们：某些看似古老而连续的形式，可能是在特定历史时刻被重新组织，以回应新的身份与政治需求。</p>
-      <p>Azande 王国在 2022 年的复兴正好说明这一点：它借用了真实的王室血统与历史记忆，同时整合不同的前殖民政治实体，并采用适应现代国家环境的新组织形式。它既不是原样复刻过去，也不是与历史毫无关系的凭空创造，而是过去的资源在当代条件下被重新组合。</p>
+      <p>传统常被想象成从过去完整传下来的固定遗产。但历史研究与人类学指出，传统也会被选择、重组、制度化，并在新的环境中获得新的意义。Hobsbawm 与 Ranger 提出的“被发明的传统”提醒我们：某些看似古老而连续的形式，可能是在特定历史时刻被重新组织，以回应新的身份与政治需求。</p>
+      <p>Azande 王国在 2022 年的复兴正好说明这一点：它借用了真实的王室血统与历史记忆，同时整合不同的前殖民政治实体，并采用适应现代国家环境的新组织形式。它把过去的资源在当代条件下重新组合，既保留历史联系，也改变了形式。</p>
       <p>这个视角也帮助我们避免把现代化理解成一条单向道路——仿佛现代制度必然取代传统。现实中，传统可能借助现代组织、法律和政治语言继续发挥作用；现代性本身也可能成为传统被重新定义的条件。</p>
       <div class="anthro-insight"><span>把六个视角连起来</span><p>知识社会学问一种判断规则如何成立；因果研究问它如何解释不幸；阐释人类学问它对参与者意味着什么；功能主义问它在社会关系中发挥什么作用；权力与法律多元研究谁能运用这些解释并作出裁决；传统再造则把这些变化放回更长的历史过程。</p></div>
-      <h4>阅读时的批判性提醒</h4><p>这些理论是分析工具，不是对所有 Azande 人的统一描述。Evans-Pritchard 的经典民族志与 2014–2016 年的当代田野研究，发生在不同的历史、政治与研究条件下，不能简单拼成一条从“传统”走向“现代”的进步线。不同地区、世代和个人也可能有不同经验。好的民族志既要认真理解当地人的解释，也要追问研究者的位置、权力关系，以及哪些声音在文本中被保留或遗漏。</p></section>
-      <section id="a-sources"><div class="section-no">SOURCES & FURTHER READING</div><h3>原始研究与延伸阅读</h3><p class="source-note">以下优先列出 HAU 专题原文、学术机构资料与可核验的影像档案。部分论文全文可能需要机构订阅；链接会指向期刊页面或开放版本。</p><div class="source-list"><div class="source-item"><b>HAU: Journal of Ethnographic Theory · Vol. 14, No. 3 (2024)</b><p>专题：<i>Revisiting the Azande</i>。包含导言及关于巫术、占卜、王国复兴、边境治理的多篇研究。</p><a href="https://www.haujournal.org/index.php/hau/issue/view/hau14.3" target="_blank" rel="noopener">查看专题目录 ↗</a></div><div class="source-item"><b>Lombard, Louisa; Braak, Bruno; Hillary, Isaac Waanzi (2024). “Revisiting the Azande.”</b><p>专题导言，回顾经典民族志与过去一个世纪的社会变化。</p><a href="https://doi.org/10.1086/732662" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a> · <a href="https://scholarlypublications.universiteitleiden.nl/access/item:4178581/view" target="_blank" rel="noopener">Leiden University 开放版本 ↗</a></div><div class="source-item"><b>Markó, Ferenc Dávid (2024). “Deaths by guns will never outnumber magic”: New oracles among the Azande.</b><p>关于 benge 的消失、dabaya 的兴起，以及占卜如何在动荡时期进入公共权力。</p><a href="https://doi.org/10.1086/732910" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a> · <a href="https://www.haujournal.org/index.php/hau/article/view/1895" target="_blank" rel="noopener">HAU 页面 ↗</a></div><div class="source-item"><b>Braak, Bruno (2024). “Witchcraft, disputes, and trials among the Azande (2014–2016).”</b><p>关于 mangu、ngua、习惯法庭与国家司法之间的冲突。</p><a href="https://doi.org/10.1086/732342" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Hillary, Isaac Waanzi (2024). “This kingdom will not be like the kingdom(s) in the era of Gbudue.”</b><p>关于 Azande 王国在 2022 年的复兴，以及现代君主制如何重组传统。</p><a href="https://doi.org/10.1086/732344" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>de Vries, Lotje & Schomerus, Mareike (2024). “They consider themselves very different.”</b><p>比较南苏丹与中非共和国边境两侧的 Zande 治理想象。</p><a href="https://doi.org/10.1086/733129" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Geschiere, Peter (2024). “Rereading Witchcraft, oracles, and magic among the Azande, fifty-five years later.”</b><p>反思经典民族志中巫术作为“解释系统”的秩序感，与当代研究对不确定性、混乱和变化的关注。</p><a href="https://doi.org/10.1086/732346" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Evans-Pritchard, E. E. (1937). <i>Witchcraft, Oracles and Magic among the Azande.</i></b><p>原始经典民族志。建议与 2024 年专题对照阅读，而不是单独把它当作当代 Azande 社会的描述。</p><a href="https://ehrafworldcultures.yale.edu/cultures/fk06/documents/001" target="_blank" rel="noopener">Yale Human Relations Area Files 书目入口 ↗</a></div><div class="source-item"><b>Hobsbawm, Eric & Ranger, Terence (eds.) (1983). <i>The Invention of Tradition.</i></b><p>理解传统如何在现代政治与身份建构中被重新组织的经典读物。</p><a href="https://www.cambridge.org/core/books/the-invention-of-tradition/B9973971357795DC86BE856F321C34B3" target="_blank" rel="noopener">Cambridge University Press 搜索入口 ↗</a></div></div><h4>图片与档案</h4><ul><li><a href="https://commons.wikimedia.org/wiki/File:Manziga,_a_Chief_of_the_Azande,_by_Herbert_Lang.jpg" target="_blank" rel="noopener">Manziga，Azande 首领，1915 年历史照片</a>（Wikimedia Commons）。</li><li><a href="https://commons.wikimedia.org/wiki/File:The_Azande_king_and_the_Queen.jpg" target="_blank" rel="noopener">Azande 国王与王后加冕照片</a>（David Atoroyo Sika，CC BY-SA 4.0）。</li><li><a href="https://web.prm.ox.ac.uk/southernsudan/" target="_blank" rel="noopener">University of Oxford Pitt Rivers Museum · Southern Sudan Project</a>：Evans-Pritchard 田野照片与档案目录。</li></ul></section>
-      <div class="anthro-endnote"><b>最后一个问题</b><p>现代社会的人真的比传统社会的人更不依赖超自然解释吗？或许我们需要研究的，不是人类是否还需要占卜，而是人在不确定性中如何寻找因果、权威与控制感——以及这些需求在不同制度中如何获得新的形式。</p></div>
+      <h4>阅读时的批判性提醒</h4><p>这些理论是分析工具，不能用来统一描述所有 Azande 人。Evans-Pritchard 的经典民族志与 2014–2016 年的当代田野研究，发生在不同的历史、政治与研究条件下，不能简单拼成一条从“传统”走向“现代”的进步线。不同地区、世代和个人也可能有不同经验。好的民族志既要认真理解当地人的解释，也要追问研究者的位置、权力关系，以及哪些声音在文本中被保留或遗漏。</p></section>
+      <section id="a-sources"><h3>09 / 原始研究与延伸阅读</h3><p class="source-note">以下优先列出 HAU 专题原文、学术机构资料与可核验的影像档案。部分论文全文可能需要机构订阅；链接会指向期刊页面或开放版本。</p><div class="source-list"><div class="source-item"><b>HAU: Journal of Ethnographic Theory · Vol. 14, No. 3 (2024)</b><p>专题：<i>Revisiting the Azande</i>。包含导言及关于巫术、占卜、王国复兴、边境治理的多篇研究。</p><a href="https://www.haujournal.org/index.php/hau/issue/view/hau14.3" target="_blank" rel="noopener">查看专题目录 ↗</a></div><div class="source-item"><b>Lombard, Louisa; Braak, Bruno; Hillary, Isaac Waanzi (2024). “Revisiting the Azande.”</b><p>专题导言，回顾经典民族志与过去一个世纪的社会变化。</p><a href="https://doi.org/10.1086/732662" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a> · <a href="https://scholarlypublications.universiteitleiden.nl/access/item:4178581/view" target="_blank" rel="noopener">Leiden University 开放版本 ↗</a></div><div class="source-item"><b>Markó, Ferenc Dávid (2024). “Deaths by guns will never outnumber magic”: New oracles among the Azande.</b><p>关于 benge 的消失、dabaya 的兴起，以及占卜如何在动荡时期进入公共权力。</p><a href="https://doi.org/10.1086/732910" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a> · <a href="https://www.haujournal.org/index.php/hau/article/view/1895" target="_blank" rel="noopener">HAU 页面 ↗</a></div><div class="source-item"><b>Braak, Bruno (2024). “Witchcraft, disputes, and trials among the Azande (2014–2016).”</b><p>关于 mangu、ngua、习惯法庭与国家司法之间的冲突。</p><a href="https://doi.org/10.1086/732342" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Hillary, Isaac Waanzi (2024). “This kingdom will not be like the kingdom(s) in the era of Gbudue.”</b><p>关于 Azande 王国在 2022 年的复兴，以及现代君主制如何重组传统。</p><a href="https://doi.org/10.1086/732344" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>de Vries, Lotje & Schomerus, Mareike (2024). “They consider themselves very different.”</b><p>比较南苏丹与中非共和国边境两侧的 Zande 治理想象。</p><a href="https://doi.org/10.1086/733129" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Geschiere, Peter (2024). “Rereading Witchcraft, oracles, and magic among the Azande, fifty-five years later.”</b><p>反思经典民族志中巫术作为“解释系统”的秩序感，与当代研究对不确定性、混乱和变化的关注。</p><a href="https://doi.org/10.1086/732346" target="_blank" rel="noopener">DOI / 期刊页面 ↗</a></div><div class="source-item"><b>Evans-Pritchard, E. E. (1937). <i>Witchcraft, Oracles and Magic among the Azande.</i></b><p>原始经典民族志。建议与 2024 年专题对照阅读，不要单独把它当作当代 Azande 社会的描述。</p><a href="https://ehrafworldcultures.yale.edu/cultures/fk06/documents/001" target="_blank" rel="noopener">Yale Human Relations Area Files 书目入口 ↗</a></div><div class="source-item"><b>Hobsbawm, Eric & Ranger, Terence (eds.) (1983). <i>The Invention of Tradition.</i></b><p>理解传统如何在现代政治与身份建构中被重新组织的经典读物。</p><a href="https://www.cambridge.org/core/books/the-invention-of-tradition/B9973971357795DC86BE856F321C34B3" target="_blank" rel="noopener">Cambridge University Press 搜索入口 ↗</a></div></div><h4>图片与档案</h4><ul><li><a href="https://commons.wikimedia.org/wiki/File:Manziga,_a_Chief_of_the_Azande,_by_Herbert_Lang.jpg" target="_blank" rel="noopener">Manziga，Azande 首领，1915 年历史照片</a>（Wikimedia Commons）。</li><li><a href="https://commons.wikimedia.org/wiki/File:The_Azande_king_and_the_Queen.jpg" target="_blank" rel="noopener">Azande 国王与王后加冕照片</a>（David Atoroyo Sika，CC BY-SA 4.0）。</li><li><a href="https://web.prm.ox.ac.uk/southernsudan/" target="_blank" rel="noopener">University of Oxford Pitt Rivers Museum · Southern Sudan Project</a>：Evans-Pritchard 田野照片与档案目录。</li></ul></section>
+      <div class="anthro-endnote"><b>最后一个问题</b><p>现代社会的人真的比传统社会的人更不依赖超自然解释吗？需要研究的是人在不确定性中如何寻找因果、权威与控制感——以及这些需求在不同制度中如何获得新的形式。</p></div>
       <div class="anthro-navigation"><a href="#a-context">↑ 回到开篇</a><span>ANTHROPOLOGICAL FIELD NOTES · CASE 001</span></div>
-    </article>
+    </article></main>
   </div>
 </section>
 <footer class="footer"><span>BUSINESS MODELS — FIELD NOTES</span><span>Built for curiosity. Updated one insight at a time.</span></footer>
@@ -367,47 +655,47 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 <script>
 const posts = [
 {id:"01",title:"Costco：赚钱的不是商品，而是会员",sub:"Membership economics · 会员经济",date:"01 / MEMBERSHIP MODEL",html:`
-<p>Costco 是一家大型仓储式零售商。它卖食品、日用品、电子产品和家具，但它的商业模式有一个反直觉之处：它并不主要依赖商品毛利来驱动盈利，而是把会员费变成了重要的收入基础。</p>
+<p>Costco 是一家大型仓储式零售商。它卖食品、日用品、电子产品和家具，但它不主要靠商品毛利盈利，会员费是重要的收入基础。</p>
 <h3>01 / 它是怎么赚钱的？</h3><p>传统零售商通常通过采购商品、加价销售、赚取商品毛利来盈利。Costco 则在零售业务之外收取年度会员费，并尽可能压低商品售价。</p><ul><li>会员支付年度费用，获得购物资格。</li><li>Costco 以相对低的商品加价率销售商品。</li><li>会员费为公司提供另一层收入来源。</li></ul>
 <div class="callout"><b>简化示例（非真实财务数据）</b><table><tr><th></th><th>普通零售商</th><th>会员制零售商</th></tr><tr><td>商品销售额</td><td>$100</td><td>$100</td></tr><tr><td>商品毛利</td><td>$25</td><td>$10</td></tr><tr><td>会员费分摊</td><td>—</td><td>$5</td></tr><tr><td>合计</td><td>$25</td><td>$15</td></tr></table>这个例子只用于说明收入结构，不代表真实利润或成本。</div>
-<h3>02 / Key insight：会员费改变了零售商的经济结构</h3><p>会员费越稳定，Costco 就越有空间压低商品价格；商品越便宜，会员越有动力续费。这让会员收入和商品定价形成相互强化的关系。</p><div class="flow"><span>低商品价格</span><b>→</b><span>更高购买吸引力</span><b>→</b><span>会员续费</span><b>→</b><span>稳定会员费</span><b>↺</b></div><p>这不是说商品毛利不重要，而是会员费让公司不必完全依赖商品加价来覆盖盈利目标。会员费也让公司有动力把低价变成长期承诺。</p>
+<h3>02 / Key insight：会员费改变了零售商的经济结构</h3><p>会员费越稳定，Costco 就越有空间压低商品价格；商品越便宜，会员越有动力续费。会员收入和商品定价因此相互强化。</p><div class="flow"><span>低商品价格</span><b>→</b><span>更高购买吸引力</span><b>→</b><span>会员续费</span><b>→</b><span>稳定会员费</span><b>↺</b></div><p>商品毛利仍然重要。会员费让公司不必完全靠商品加价来覆盖盈利目标。会员费也让公司有动力把低价变成长期承诺。</p>
 <h3>03 / 应该关注什么 KPI？</h3><table><tr><th>指标</th><th>为什么重要</th></tr><tr><td>Membership renewal rate</td><td>会员是否持续认为会员费值得。</td></tr><tr><td>Membership fee income</td><td>会员业务能贡献多少收入。</td></tr><tr><td>Sales per member</td><td>会员的消费价值。</td></tr><tr><td>Comparable sales growth</td><td>现有门店的销售表现。</td></tr><tr><td>Gross margin</td><td>低价策略是否影响商品盈利能力。</td></tr></table><p>最值得盯的是 <b>Membership renewal rate</b>。它是会员价值是否持续成立的直接信号。</p>
-<h3>04 / 模式的脆弱点</h3><p>如果商品价格优势逐渐消失，会员为什么还要付会员费？Costco 的竞争壁垒不是单纯的规模，而是采购能力、低价定位、商品选择和会员忠诚度共同形成的系统。</p>
+<h3>04 / 模式的脆弱点</h3><p>如果商品价格优势逐渐消失，会员为什么还要付会员费？Costco 的竞争壁垒来自采购能力、低价定位、商品选择和会员忠诚度共同形成的系统，规模只是其中一部分。</p>
 <div class="insight"><strong>KEY INSIGHT</strong><p>Costco 把零售商原本需要从商品毛利中赚取的部分利润，转移到了会员费收入上。会员费不仅改变收入结构，也改变了企业的定价激励。</p></div>
-<div class="question"><h3>Think about it</h3><p>为什么 Costco 不干脆取消会员费，把商品价格提高一点，变成一家普通零售商？</p><p>思考重点：商业模式不只是收入来源的组合，更重要的是不同收入来源如何相互影响。</p></div>`},
+<div class="question"><h3>Think about it</h3><p>为什么 Costco 不干脆取消会员费，把商品价格提高一点，变成一家普通零售商？</p><p>思考重点：商业模式不只是收入来源的组合，不同收入来源如何相互影响同样重要。</p></div>`},
 {id:"02",title:"Airbnb：不拥有房子，却经营住宿生意",sub:"Marketplace economics · 双边平台",date:"02 / MARKETPLACE MODEL",html:`
-<p>Airbnb 是典型的轻资产平台。它连接拥有房屋、希望出租的 Host，以及需要短期住宿的 Guest。它真正出售的不是房间，而是撮合陌生人交易的能力。</p>
+<p>Airbnb 是典型的轻资产平台。它连接拥有房屋、希望出租的 Host，以及需要短期住宿的 Guest。它出售的是撮合陌生人交易的能力，不是房间。</p>
 <h3>01 / 它是怎么赚钱的？</h3><p>平台提供搜索、预订、支付、评价、身份验证和争议处理等服务，并从交易中收取服务费。</p><div class="callout"><b>简化示例</b><table><tr><th>项目</th><th>金额</th></tr><tr><td>住宿 $200 × 3 晚</td><td>$600</td></tr><tr><td>平台服务费（假设）</td><td>$90</td></tr><tr><td>平台收入</td><td>$90</td></tr></table><b>GMV ≠ Revenue</b>：GMV 是平台撮合的交易总额；Revenue 是平台实际确认的收入。平台不会把房东获得的全部住宿费都当作自己的营业收入。</div>
-<h3>02 / Key insight：核心资产是 Liquidity，而不是房产</h3><p>平台的价值取决于供需双方能否在合适的地点、时间和价格上成功匹配。只有房源数量多还不够：房源要可预订、位置合适、价格合理，用户也必须信任平台。</p><div class="flow"><span>更多房东</span><b>→</b><span>更多合适房源</span><b>→</b><span>吸引更多住客</span><b>→</b><span>更多订单</span><b>→</b><span>吸引房东</span></div><p>这就是双边网络效应（Two-sided Network Effects）。但它具有地域性：东京的房源增加，不一定能解决巴黎的供给不足。</p>
-<h3>03 / 应该关注什么 KPI？</h3><table><tr><th>指标</th><th>为什么重要</th></tr><tr><td>Nights and Experiences Booked</td><td>实际交易规模。</td></tr><tr><td>Gross Booking Value (GBV)</td><td>平台交易总价值。</td></tr><tr><td>Take rate</td><td>平台从交易中获取多少收入。</td></tr><tr><td>Active listings</td><td>有效供给规模。</td></tr><tr><td>Booking conversion rate</td><td>浏览后是否成功预订。</td></tr><tr><td>Repeat booking rate</td><td>用户是否持续回来。</td></tr></table><p>最值得关注的是转化率，但要结合搜索流量质量、房源结构和价格来解释。房源多不代表平台一定有价值。</p>
+<h3>02 / Key insight：核心资产是 Liquidity</h3><p>平台的价值取决于供需双方能否在合适的地点、时间和价格上成功匹配。只有房源数量多还不够：房源要可预订、位置合适、价格合理，用户也必须信任平台。</p><div class="flow"><span>更多房东</span><b>→</b><span>更多合适房源</span><b>→</b><span>吸引更多住客</span><b>→</b><span>更多订单</span><b>→</b><span>吸引房东</span></div><p>这就是双边网络效应（Two-sided Network Effects）。但它具有地域性：东京的房源增加，不一定能解决巴黎的供给不足。</p>
+<h3>03 / 应该关注什么 KPI？</h3><table><tr><th>指标</th><th>为什么重要</th></tr><tr><td>Nights and Experiences Booked</td><td>实际交易规模。</td></tr><tr><td>Gross Booking Value (GBV)</td><td>平台交易总价值。</td></tr><tr><td>Take rate</td><td>平台从交易中获取多少收入。</td></tr><tr><td>Active listings</td><td>有效供给规模。</td></tr><tr><td>Booking conversion rate</td><td>浏览后是否成功预订。</td></tr><tr><td>Repeat booking rate</td><td>用户是否持续回来。</td></tr></table><p>最该看的是转化率，但要结合搜索流量质量、房源结构和价格来解释。房源多不代表平台一定有价值。</p>
 <h3>04 / 模式的脆弱点</h3><p>Airbnb 的供给来自外部，因此它无法完全控制供给。政府短租限制、房东转投其他平台、房屋质量差异和交易纠纷，都可能削弱平台体验。</p><div class="insight"><strong>KEY INSIGHT</strong><p>Asset-light 不等于没有资产。Airbnb 不需要拥有主要实物供给，但它必须积累流动性、用户关系、交易数据、品牌信任和匹配能力。</p></div>
-<div class="question"><h3>Think about it</h3><p>假设 Airbnb 的房源数量翻倍，但住客数量没有增加，这对 Airbnb 是好事还是坏事？</p><p>提示：Supply-side growth does not necessarily create value。供给增长只有在产生有效匹配时才真正创造价值。</p></div>`},
+<div class="question"><h3>Think about it</h3><p>假设 Airbnb 的房源数量翻倍，但住客数量没有增加，这对 Airbnb 是好事还是坏事？</p><p>提示：Supply-side growth does not necessarily create value。供给增长只有在产生有效匹配时才创造价值。</p></div>`},
 {id:"03",title:"航空公司：卖的不是座位，而是时间敏感的库存",sub:"Revenue management · 收益管理",date:"03 / CAPACITY & PRICING",html:`
 <p>航空公司和租车公司一样，都是资产密集型企业。但航空公司的特殊之处在于：一张今天没卖出去的机票，航班起飞后就永远失去了销售机会。</p>
 <h3>01 / 它是怎么赚钱的？</h3><p>主要收入包括客运机票、航空货运，以及行李、选座和机上消费等附加收入。飞机无论最终坐了 100 人还是 200 人，都要承担大部分航班运营成本，因此公司必须在有限运力内尽可能优化收入。</p>
-<h3>02 / Key insight：Revenue Management，而不仅仅是坐满飞机</h3><p>假设一架飞机有 200 个座位。统一以 $200 出售，收入为 $40,000。若按需求和支付意愿分层出售，收入可能更高：</p><table><tr><th>座位数</th><th>票价</th><th>收入</th></tr><tr><td>50</td><td>$120</td><td>$6,000</td></tr><tr><td>80</td><td>$200</td><td>$16,000</td></tr><tr><td>50</td><td>$350</td><td>$17,500</td></tr><tr><td>20</td><td>$500</td><td>$10,000</td></tr><tr><td><b>200</b></td><td></td><td><b>$49,500</b></td></tr></table><p>以上为纯假设示例。重点是：坐满飞机不等于赚最多的钱。航空公司要决定何时卖、卖给谁、卖多少钱，以及应该为未来可能出现的高支付意愿客户保留多少座位。</p>
+<h3>02 / Key insight：Revenue Management，而不仅仅是坐满飞机</h3><p>假设一架飞机有 200 个座位。统一以 $200 出售，收入为 $40,000。若按需求和支付意愿分层出售，收入可能更高：</p><table><tr><th>座位数</th><th>票价</th><th>收入</th></tr><tr><td>50</td><td>$120</td><td>$6,000</td></tr><tr><td>80</td><td>$200</td><td>$16,000</td></tr><tr><td>50</td><td>$350</td><td>$17,500</td></tr><tr><td>20</td><td>$500</td><td>$10,000</td></tr><tr><td><b>200</b></td><td></td><td><b>$49,500</b></td></tr></table><p>以上为纯假设示例。坐满飞机不等于赚最多的钱。航空公司要决定何时卖、卖给谁、卖多少钱，以及应该为未来可能出现的高支付意愿客户保留多少座位。</p>
 <h4>Yield Management</h4><p>航空公司根据需求预测、剩余座位、订票时间和票价规则，管理不同 Fare Classes（票价等级）。提前很久购票的休闲旅客通常更价格敏感；临近出发、行程不灵活的商务旅客可能愿意支付更高价格。</p>
 <h3>03 / 关键 KPI</h3><table><tr><th>指标</th><th>含义</th></tr><tr><td>Load Factor</td><td>售出座位 ÷ 可售座位。</td></tr><tr><td>Yield</td><td>单位付费客运量产生的平均票价收入，常以每收入客公里衡量。</td></tr><tr><td>RASK / PRASK</td><td>每可用座位公里带来的收入。</td></tr><tr><td>CASK</td><td>每可用座位公里的成本。</td></tr></table><p>Load Factor 高不代表一定赚钱。航空公司要同时看单位运力收入和单位运力成本。</p><div class="formula">Unit operating economics ≈ RASK − CASK</div>
 <h3>04 / 为什么航空公司会超额售票？</h3><p>航空公司知道部分乘客会取消或 No-show。它们会根据历史数据预测缺席率，在一定条件下出售超过实际座位数的机票。超售带来的预期额外收入，必须大于预期补偿和运营成本；预测失误则会造成旅客无法登机。</p>
 <h3>05 / 租车公司与航空公司有什么不同？</h3><p>两者都面对易逝库存，也都使用动态定价和 Revenue Management。差异不在于租车公司不做动态管理，而在于库存特征：</p><table><tr><th>维度</th><th>航空公司</th><th>租车公司</th></tr><tr><td>核心库存</td><td>特定航班的座位</td><td>特定日期可用的车辆</td></tr><tr><td>库存期限</td><td>航班起飞前</td><td>每个可出租日期</td></tr><tr><td>主要杠杆</td><td>票价、舱位控制</td><td>租金、租期、车型、库存控制</td></tr><tr><td>供给调整</td><td>短期很难改变航班容量</td><td>可调拨车辆、调整车队</td></tr></table><p>租车公司今天没租出去的车，明天仍然可以出租；还可以在门店之间调车。但航空公司今天航班的空座，起飞后就无法回收。租车公司还要管理车辆在连续多个日期的预订冲突。</p><div class="insight"><strong>KEY INSIGHT</strong><p>两者都需要 Revenue Management。航空公司主要通过价格和座位库存分配管理收入；租车公司还要把车队的空间调度、租期和车型替代纳入决策。</p></div>
 <h3>06 / 廉航 vs 全服务航空公司</h3><p>两者不只是服务质量不同，而是采用了不同的成本结构、收入模型和网络策略。</p>
-<h4>A. Cost structure：重新设计运营系统</h4><p>廉航（LCC）通常通过单一舱等布局、机队标准化、较快的飞机周转、精简服务和机场成本优化，降低每个可用座位公里的成本（CASK）。它不是把同样的服务简单做便宜，而是重新设计生产服务的 operating system。</p>
-<h4>B. Revenue model：拆分收费（Unbundling）</h4><p>廉航通常以低基础票价吸引价格敏感的乘客，再将托运行李、选座、餐食等拆分收费。不同乘客对附加服务的支付意愿不同，拆分后可以更好地进行价格差异化（Price Discrimination）。因此不能只看平均机票价格，还要看 Ancillary Revenue per Passenger。</p>
+<h4>A. Cost structure：重新设计运营系统</h4><p>廉航（LCC）通常通过单一舱等布局、机队标准化、较快的飞机周转、精简服务和机场成本优化，降低每个可用座位公里的成本（CASK）。它重新设计生产服务的 operating system，而不是把同样的服务简单做便宜。</p>
+<h4>B. Revenue model：拆分收费（Unbundling）</h4><p>廉航通常以低基础票价吸引价格敏感的乘客，再将托运行李、选座、餐食等拆分收费。不同乘客对附加服务的支付意愿不同，拆分后可以更好地做价格差异化（Price Discrimination）。因此不能只看平均机票价格，还要看 Ancillary Revenue per Passenger。</p>
 <div class="callout"><b>示意：同一趟航程的不同收费逻辑</b><table><tr><th>廉航拆分收费</th><th>假设金额</th></tr><tr><td>基础机票</td><td>$80</td></tr><tr><td>托运行李</td><td>+$25</td></tr><tr><td>选座</td><td>+$10</td></tr><tr><td>餐食</td><td>+$12</td></tr><tr><td><b>最终支付</b></td><td><b>$127</b></td></tr></table><p>全服务航空公司则通常将部分服务捆绑在票价中，但具体取决于舱等和票价规则。以上数字仅为假设。</p></div>
 <h4>C. Network strategy：Point-to-point vs Hub-and-spoke</h4><p>廉航通常更偏向 Point-to-point，经营相对直接的 A 到 B 航线。全服务航空公司则可能采用 Hub-and-spoke，通过一个枢纽机场聚合不同城市的客流。</p><p>例如，旅客可以从雅加达经新加坡飞东京，也可以从悉尼经新加坡飞伦敦。枢纽网络让航空公司把不同城市的需求组合起来，创造更多连接。但代价是转机协调、行李处理和延误管理更复杂。</p>
-<h3>07 / 两种模式应该关注什么指标？</h3><table><tr><th>指标</th><th>廉航</th><th>全服务航空公司</th></tr><tr><td>CASK</td><td>极重要，控制单位成本</td><td>重要，成本结构更复杂</td></tr><tr><td>Load Factor</td><td>座位销售效率</td><td>平衡客座率与收益</td></tr><tr><td>Ancillary Revenue / Passenger</td><td>极重要</td><td>重要性通常相对较低</td></tr><tr><td>RASK</td><td>单位运力收入</td><td>单位运力收入</td></tr><tr><td>Yield</td><td>票价水平</td><td>不同舱等和客群收益</td></tr><tr><td>Fleet Utilization</td><td>重要运营指标</td><td>还需兼顾网络衔接</td></tr></table><p>现实中两种模式也在融合：全服务航空公司推出更精简的低价票，廉航增加选座、优先服务和转机合作。它们不是绝对割裂的两类。</p>
-<div class="insight"><strong>KEY INSIGHT</strong><p>航空公司经营的不是简单的座位销售，而是在有限、不可储存的运力中进行动态收入优化。廉航通过简化运营系统降低单位成本；全服务航空公司则利用网络连接和产品分层创造更丰富的收入机会。</p></div>
+<h3>07 / 两种模式应该关注什么指标？</h3><table><tr><th>指标</th><th>廉航</th><th>全服务航空公司</th></tr><tr><td>CASK</td><td>极重要，控制单位成本</td><td>重要，成本结构更复杂</td></tr><tr><td>Load Factor</td><td>座位销售效率</td><td>平衡客座率与收益</td></tr><tr><td>Ancillary Revenue / Passenger</td><td>极重要</td><td>重要性通常相对较低</td></tr><tr><td>RASK</td><td>单位运力收入</td><td>单位运力收入</td></tr><tr><td>Yield</td><td>票价水平</td><td>不同舱等和客群收益</td></tr><tr><td>Fleet Utilization</td><td>重要运营指标</td><td>还需兼顾网络衔接</td></tr></table><p>现实中两种模式也在融合：全服务航空公司推出更精简的低价票，廉航增加选座、优先服务和转机合作。两类之间的界线并不绝对。</p>
+<div class="insight"><strong>KEY INSIGHT</strong><p>航空公司要在有限、不可储存的运力中动态优化收入，不只是卖座位。廉航通过简化运营系统降低单位成本；全服务航空公司则利用网络连接和产品分层创造更丰富的收入机会。</p></div>
 <div class="question"><h3>Think about it</h3><p>如果你只有 10 架飞机，要创办一家航空公司，你会选择廉航还是全服务模式？</p><p>思考资本规模、运营复杂度、网络建立成本，以及市场需求是否足以支撑更丰富的服务。</p></div>`},
 
 {id:"04",title:"Visa：不借钱给你，却从全球消费中赚钱",sub:"Payment network economics · 支付网络经济学",date:"04 / PAYMENT NETWORK",html:`
-<p>Visa 常被理解为信用卡公司，但它的核心角色并不是向消费者放贷，而是经营一套连接持卡人、商户、发卡银行和收单机构的全球支付网络。它提供交易授权、清算、结算等基础设施服务，并向金融机构等客户收取相关费用。</p>
+<p>Visa 常被理解为信用卡公司，但它不向消费者放贷。它经营一套连接持卡人、商户、发卡银行和收单机构的全球支付网络。它提供交易授权、清算、结算等基础设施服务，并向金融机构等客户收取相关费用。</p>
 <h3>01 / 它是怎么赚钱的？</h3>
 <p>Visa 的主要收入可概括为几类：Service revenue（支付服务相关收入）、Data processing revenue（交易授权、处理、清算等数据处理收入）、International transaction revenue（跨境交易相关收入），以及增值服务等其他收入。</p>
-<p>要注意，商户支付的手续费并不是全部归 Visa。发卡银行、收单机构、支付网络等参与方各自承担不同职能并获得相应收入。Visa 也通常不承担持卡人的主要信用风险。</p>
+<p>商户支付的手续费并不全部归 Visa。发卡银行、收单机构、支付网络等参与方各自承担不同职能并获得相应收入。Visa 也通常不承担持卡人的主要信用风险。</p>
 <h3>02 / Key insight：网络效应与规模经济</h3>
 <p>更多商户接受 Visa，持卡人就能在更多地方付款；更多消费者使用 Visa，商户就更有动力接入。网络覆盖与使用意愿相互强化。同时，Visa 持续投入支付、安全和技术基础设施，但在系统建成后，新增交易通常不需要同比例增加实体资产和人力投入，因此规模扩大有机会摊薄单位处理成本。</p>
 <div class="flow"><span>更多商户接受</span><b>→</b><span>持卡人更方便</span><b>→</b><span>更多人使用</span><b>→</b><span>更多商户接入</span></div>
-<p>所以 Visa 的经济性来自两件事：网络覆盖让服务更有用，规模经济让处理更多交易更有效率。</p>
+<p>Visa 的经济性来自两件事：网络覆盖让服务更有用，规模经济让处理更多交易更有效率。</p>
 <h3>03 / 它和 Airbnb 的 Network Effects 有什么不同？</h3>
 <p>两家公司都具有跨边网络效应：一边参与者增加，会提升另一边参与者加入的价值。但网络规模扩大后，主要增加的价值并不相同。</p>
 <table><tr><th>维度</th><th>Airbnb</th><th>Visa</th></tr><tr><td>网络类型</td><td>以供需匹配为核心的双边市场</td><td>以支付互联互通为核心的多边网络</td></tr><tr><td>参与者</td><td>房东、房客</td><td>持卡人、商户、发卡银行、收单机构</td></tr><tr><td>规模带来的主要价值</td><td>更多、更多样且更合适的交易对象</td><td>更多可使用同一支付网络的商户和场景</td></tr><tr><td>核心问题</td><td>能否在合适地点、时间和价格上成功匹配</td><td>不同参与方能否广泛接入并顺畅完成支付</td></tr></table>
@@ -415,13 +703,13 @@ const posts = [
 <p>假设你要在东京找住宿。房源从 10 套增加到 1,000 套，可能意味着更多地点、价格和风格选择，你更容易找到符合需求的房间。更多房客也会提高房东获得订单的机会。Airbnb 的关键是市场流动性（Liquidity）：用户能否找到合适的交易对象并完成预订。它的网络效应往往具有地域性，东京房源增加不一定能解决巴黎的供给不足。</p>
 <div class="flow"><span>更多房东</span><b>→</b><span>更多合适房源</span><b>→</b><span>吸引房客</span><b>→</b><span>更多订单机会</span></div>
 <h4>Visa：Acceptance / Usability</h4>
-<p>如果你持有 Visa 卡，接受 Visa 的商户从 10 家增加到全球大量商户，主要价值是这张卡在更多场景可用。商户也因为更多消费者持有 Visa 而有动力接受它。这里的重点不是从许多房源中挑选最合适的一套，而是同一支付网络能否在更多商户和地区通用。</p>
+<p>如果你持有 Visa 卡，接受 Visa 的商户从 10 家增加到全球大量商户，主要价值是这张卡在更多场景可用。商户也因为更多消费者持有 Visa 而有动力接受它。重点是同一支付网络能否在更多商户和地区通用。</p>
 <div class="flow"><span>更多商户接受</span><b>→</b><span>更多支付场景</span><b>→</b><span>卡片更有用</span><b>→</b><span>更多人使用</span></div>
-<p>这只是两种网络价值的侧重点，不是绝对区分：Airbnb 也需要广泛覆盖，Visa 也需要协调不同参与者。两者都要建立信任、可靠性和足够的参与者密度。</p>
+<p>这只是两种网络价值的侧重点，区别是相对的：Airbnb 也需要广泛覆盖，Visa 也需要协调不同参与者。两者都要建立信任、可靠性和足够的参与者密度。</p>
 <h3>04 / 这会怎样影响竞争壁垒？</h3>
 <p>Airbnb 的竞争者可以从一个局部市场切入，例如先在东京高端民宿建立足够密集的房源和需求，再逐步扩张。因为住宿需求和供给高度依赖地点，局部市场的流动性本身就可能有价值。</p>
-<p>新的支付网络也可以从局部场景起步，但若要广泛替代 Visa，则需要让大量商户、银行和消费者共同接入，还要建立可靠的授权、清算、结算、安全及争议处理体系。它面对的不只是用户增长问题，也是基础设施和生态协同问题。</p>
-<p>因此，Airbnb 的壁垒更多体现在供需密度、匹配体验、信任和品牌；Visa 的壁垒则还包括广泛的商户接受度、金融机构合作、技术基础设施和跨境互通能力。两者都不是不可挑战，但挑战路径不同。</p>
+<p>新的支付网络也可以从局部场景起步，但若要广泛替代 Visa，则需要让大量商户、银行和消费者共同接入，还要建立可靠的授权、清算、结算、安全及争议处理体系。它还要面对基础设施和生态协同问题，不只是用户增长问题。</p>
+<p>因此，Airbnb 的壁垒更多体现在供需密度、匹配体验、信任和品牌；Visa 的壁垒则还包括广泛的商户接受度、金融机构合作、技术基础设施和跨境互通能力。两者都可以被挑战，只是挑战路径不同。</p>
 <h3>05 / 应该关注什么 KPI？</h3>
 <table><tr><th>指标</th><th>为什么重要</th></tr><tr><td>Payments volume</td><td>通过 Visa 网络的支付金额规模。</td></tr><tr><td>Processed transactions</td><td>网络实际处理的交易笔数。</td></tr><tr><td>Cross-border volume</td><td>跨境交易活动，是国际交易相关收入的重要驱动因素。</td></tr><tr><td>Revenue per transaction</td><td>辅助观察交易规模转化为收入的情况。</td></tr><tr><td>Client incentives</td><td>Visa 为合作伙伴提供的激励，影响净收入和获客成本。</td></tr></table>
 <p>支付金额增长不一定意味着收入同比例增长。不同交易类型、地区和收费结构不同，合作伙伴激励也会影响最终收入表现。</p>
@@ -437,7 +725,7 @@ const posts = [
 ];
 const nav=document.getElementById('nav'), mobile=document.getElementById('mobileNav'), article=document.getElementById('article');
 function render(i,updateHash=true){const p=posts[i];document.querySelectorAll('.navitem').forEach((n,j)=>n.classList.toggle('active',j===i));mobile.value=String(i);article.innerHTML='<div class="article-head"><div class="kicker">'+p.date+'</div><h2>'+p.title+'</h2><div class="dek">'+p.sub+'</div></div>'+p.html+'<div class="post-navigation"><button id="prevPost" '+(i===0?'disabled':'')+'><span>← PREVIOUS</span>上一篇</button><button id="nextPost" '+(i===posts.length-1?'disabled':'')+'><span>NEXT →</span>下一篇</button></div>';document.getElementById('prevPost').onclick=()=>{if(i>0)render(i-1)};document.getElementById('nextPost').onclick=()=>{if(i<posts.length-1)render(i+1)};if(updateHash)history.replaceState(null,'','#'+p.id);window.scrollTo({top:0,behavior:'smooth'});}
-posts.forEach((p,i)=>{const b=document.createElement('button');b.className='navitem';b.innerHTML='<span class="num">EPISODE '+p.id+'</span><span class="navtitle">'+p.title+'</span><div class="navsub">'+p.sub+'</div>';b.onclick=()=>render(i);nav.appendChild(b);const o=document.createElement('option');o.value=String(i);o.textContent='EPISODE '+p.id+' — '+p.title;mobile.appendChild(o);});
+posts.forEach((p,i)=>{const b=document.createElement('button');b.className='navitem';b.innerHTML='<span class="num">'+p.id+'</span><span class="navtitle">'+p.title+'</span><div class="navsub">'+p.sub+'</div>';b.onclick=()=>render(i);nav.appendChild(b);const o=document.createElement('option');o.value=String(i);o.textContent='EPISODE '+p.id+' — '+p.title;mobile.appendChild(o);});
 const progress=document.getElementById('readingProgress');
 function updateReadingProgress(){const root=document.documentElement;const max=root.scrollHeight-root.clientHeight;progress.style.width=(max>0?(root.scrollTop/max)*100:0)+'%';}
 window.addEventListener('scroll',updateReadingProgress,{passive:true});window.addEventListener('resize',updateReadingProgress);updateReadingProgress();
@@ -464,5 +752,32 @@ mobile.addEventListener('change',e=>render(Number(e.target.value)));const initia
  if(location.hash==='#anthropology') switchSection('anthro',false);
  else switchSection('business',false);
 })();
-</script></body></html>
+</script>
+<script>
+/* Anthropology episodes: add a metadata entry here and a matching
+   <article class="anthro-article anthro-episode" data-episode="NN"> panel.
+   The sidebar list and mobile dropdown are generated from this array,
+   exactly like the business section. */
+const anthroEpisodes=[
+ {id:"01",title:"Azande：巫术、占卜与传统的再造",sub:"Ethnography · 民族志"}
+];
+const anthroNav=document.getElementById('anthroNav'),anthroMobile=document.getElementById('anthroMobileNav');
+function renderAnthro(i,updateHash=true){
+ anthroNav.querySelectorAll('.navitem').forEach((n,j)=>n.classList.toggle('active',j===i));
+ anthroMobile.value=String(i);
+ document.querySelectorAll('.anthro-episode').forEach(p=>{p.hidden=p.dataset.episode!==anthroEpisodes[i].id;});
+ if(updateHash){history.replaceState(null,'','#anthropology-'+anthroEpisodes[i].id);window.scrollTo({top:0,behavior:'smooth'});}
+}
+anthroEpisodes.forEach((p,i)=>{
+ const b=document.createElement('button');b.className='navitem';
+ b.innerHTML='<span class="num">'+p.id+'</span><span class="navtitle">'+p.title+'</span><div class="navsub">'+p.sub+'</div>';
+ b.onclick=()=>renderAnthro(i);anthroNav.appendChild(b);
+ const o=document.createElement('option');o.value=String(i);o.textContent='EPISODE '+p.id+' — '+p.title;anthroMobile.appendChild(o);
+});
+anthroMobile.addEventListener('change',e=>renderAnthro(Number(e.target.value)));
+const anthroInitial=anthroEpisodes.findIndex(p=>'#anthropology-'+p.id===location.hash);
+renderAnthro(anthroInitial>=0?anthroInitial:0,false);
+if(location.hash.startsWith('#anthropology')){const h=location.hash;document.getElementById('anthroTab').click();history.replaceState(null,'',h);}
+</script>
+</body></html>
 <!-- Trigger a fresh GitHub Pages deployment. -->
