@@ -50,7 +50,62 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 .footer{letter-spacing:.04em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-@media(max-width:760px){.shell{padding:0 18px}.top{height:64px}.topnote{display:none}.hero{padding:55px 0 42px}.layout{display:block;padding-top:25px}.sidebar{display:none}.mobile-select{display:block}.article{padding:25px 21px;min-height:0}.article table{font-size:12px}.article th,.article td{padding:8px 6px}.footer{gap:12px;flex-direction:column}}
+
+/* Mobile-first reading layout */
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  body{font-size:15px;line-height:1.8}
+  .shell{padding:0 14px}
+  .top{height:58px;position:sticky;top:0;z-index:30;background:rgba(247,246,242,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0 -14px;padding:0 14px}
+  .brand{font-size:18px;letter-spacing:-.02em}
+  .brand small{font-size:9px;letter-spacing:.12em;margin-left:6px}
+  .hero{padding:38px 2px 28px}
+  .eyebrow{font-size:10px;letter-spacing:.15em}
+  .hero h1{font-size:clamp(39px,11vw,52px);line-height:1.13;letter-spacing:-.055em;margin:13px 0 15px}
+  .hero p{font-size:14px;line-height:1.85;color:#66695f}
+  .hero-meta{gap:8px 14px;flex-wrap:wrap;margin-top:19px;font-size:10px}
+  .layout{padding:16px 0 56px;border-top:1px solid var(--line)}
+  .mobile-select{display:block;position:relative;width:100%;min-height:50px;margin:0 0 13px;padding:0 42px 0 15px;border:1px solid #deded3;border-radius:4px;background-color:#fffefa;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.005em;appearance:none;-webkit-appearance:none;box-shadow:0 2px 8px rgba(35,39,32,.035);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23536f5b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .article{padding:24px 18px 22px;min-height:0;border:1px solid #e8e5dc;border-radius:4px;box-shadow:0 5px 20px rgba(40,43,34,.035)}
+  .article-head{padding-bottom:23px;margin-bottom:24px}
+  .kicker{font-size:9px;letter-spacing:.14em}
+  .article h2{font-size:clamp(29px,8.3vw,38px);line-height:1.24;letter-spacing:-.045em;margin:10px 0 9px;overflow-wrap:anywhere}
+  .dek{font-size:13px;line-height:1.65}
+  .article h3{font-size:22px;line-height:1.4;letter-spacing:-.025em;margin:32px 0 11px;scroll-margin-top:76px}
+  .article h4{font-size:16px;line-height:1.5;margin:23px 0 7px}
+  .article p{font-size:14px;line-height:1.9;margin:10px 0;color:#41443d}
+  .article ul,.article ol{padding-left:20px}
+  .article li{font-size:14px;line-height:1.85;margin:6px 0}
+  .article table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:12px}
+  .article th,.article td{padding:10px 10px;min-width:86px;line-height:1.6;white-space:normal}
+  .article th:first-child,.article td:first-child{position:sticky;left:0;background:#fffefa;z-index:1}
+  .article th{font-size:10px;line-height:1.5}
+  .callout{padding:14px 13px;margin:17px 0;border-radius:3px;font-size:13px;overflow:hidden}
+  .callout>b{line-height:1.6}
+  .formula{font-size:16px;padding:16px 10px;margin:16px 0;overflow-wrap:anywhere}
+  .flow{gap:6px;margin:15px 0}
+  .flow span{font-size:11px;line-height:1.5;padding:7px 9px}
+  .flow b{font-size:12px}
+  .insight{margin:23px 0;padding:18px 16px;border-left-width:3px}
+  .insight strong{font-size:9px;margin-bottom:7px}
+  .insight p{font-size:18px;line-height:1.65}
+  .question{margin-top:29px;padding-top:17px}
+  .question h3{margin-top:0}
+  .post-navigation{gap:10px;margin-top:30px;padding-top:17px}
+  .post-navigation button{flex:1;min-width:0;min-height:54px;padding:9px 10px;font-size:13px;text-align:left}
+  .post-navigation button:last-child{text-align:right}
+  .post-navigation span{font-size:9px;letter-spacing:.08em}
+  .footer{padding:19px 0 30px;font-size:10px;line-height:1.7}
+}
+@media(max-width:380px){
+  .shell{padding:0 11px}
+  .top{margin:0 -11px;padding:0 11px}
+  .article{padding:21px 14px}
+  .article h2{font-size:29px}
+  .hero h1{font-size:39px}
+  .post-navigation button{padding:8px}
+}
+
 </style></head>
 <body><div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div><div class="shell">
 <header class="top"><div class="brand">Business Models <small>FIELD NOTES</small></div><div class="topnote">A personal learning journal · Singapore</div></header>
